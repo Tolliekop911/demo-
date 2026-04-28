@@ -1,0 +1,2087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ForexOps Pro — Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Syne',sans-serif;background:#fff;color:#111;min-height:100vh;overflow-x:hidden;margin:0;padding:0}
+button,input,select,textarea{font-family:'Syne',sans-serif}
+:root{
+  --bg:#ffffff;--surface:#f5f5f5;--card:#ffffff;--border:#e5e5e5;--border2:#d0d0d0;
+  --y:#FFD700;--yd:rgba(255,215,0,0.10);--yb:rgba(255,215,0,0.20);--yglow:rgba(255,215,0,0.35);
+  --g:#16a34a;--gd:rgba(22,163,74,0.08);--r:#dc2626;--rd:rgba(220,38,38,0.08);
+  --b:#2563eb;--bd:rgba(37,99,235,0.08);
+  --o:#ea580c;--od:rgba(234,88,12,0.08);
+  --t:#111;--m:#555;--f:#888;--ff:#bbb;
+  --mono:'JetBrains Mono',monospace;
+}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:#f5f5f5}
+::-webkit-scrollbar-thumb{background:#ddd;border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:#ccc}
+
+/* pages controlled via inline style */
+
+/* ── LOGIN ── */
+#page-login{background:#111;align-items:center;justify-content:center;min-height:100vh;position:relative;overflow:hidden}
+.login-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(255,215,0,0.12),transparent 70%)}
+.login-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);background-size:48px 48px;pointer-events:none}
+.login-box{position:relative;z-index:2;width:420px;background:#1a1a1a;border:1px solid #2a2a2a;border-radius:16px;padding:40px;box-shadow:0 40px 80px rgba(0,0,0,0.5)}
+.login-logo{font-size:22px;font-weight:800;color:#fff;letter-spacing:-0.03em;margin-bottom:8px}
+.login-logo span{color:var(--y)}
+.login-sub{font-size:13px;color:#555;margin-bottom:16px}
+.login-creds-box{background:#0d0d0d;border:1px solid #2a2a2a;border-radius:10px;padding:14px 16px;margin-bottom:22px}
+.login-creds-title{font-size:9px;font-weight:700;color:#444;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px}
+.login-cred-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;cursor:pointer}
+.login-cred-row:last-child{margin-bottom:0}
+.login-cred-lbl{font-size:11px;color:#444}
+.login-cred-val{font-size:11px;color:var(--y);font-family:"JetBrains Mono",monospace;background:rgba(255,215,0,0.07);padding:3px 9px;border-radius:4px;border:1px solid rgba(255,215,0,0.15);cursor:pointer}
+.login-back{font-size:12px;color:#444;cursor:pointer;margin-bottom:18px;display:flex;align-items:center;gap:5px;transition:color 0.15s}
+.login-back:hover{color:#fff}
+.login-tabs{display:flex;gap:4px;background:#111;border-radius:8px;padding:3px;margin-bottom:28px}
+.login-tab{flex:1;padding:8px;border-radius:6px;border:none;background:transparent;font-size:12px;font-weight:600;color:#555;cursor:pointer;transition:all 0.2s;font-family:'Syne',sans-serif;letter-spacing:0.02em}
+.login-tab.active{background:var(--y);color:#000}
+.lform-group{margin-bottom:16px}
+.lform-label{font-size:11px;font-weight:700;color:#444;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:6px;display:block}
+.lform-input{width:100%;padding:12px 14px;background:#111;border:1px solid #2a2a2a;border-radius:8px;font-size:14px;color:#fff;transition:border-color 0.2s;outline:none;font-family:'Syne',sans-serif}
+.lform-input:focus{border-color:var(--y)}
+.lform-input::placeholder{color:#333}
+.lbtn{width:100%;padding:13px;background:var(--y);border:none;border-radius:8px;font-size:14px;font-weight:700;color:#000;cursor:pointer;transition:all 0.2s;margin-top:8px;font-family:'Syne',sans-serif;letter-spacing:0.01em}
+.lbtn:hover{background:#FFE033;transform:translateY(-1px)}
+.login-hint{font-size:11px;color:#333;text-align:center;margin-top:16px}
+.login-hint span{color:var(--y)}
+
+/* ── APP SHELL ── */
+#app-shell{display:none;min-height:100vh;background:var(--bg);width:100%;margin:0;padding:0}
+#app-shell.active{display:flex;flex-direction:column;width:100%;margin:0;padding:0}
+
+/* ── TOP NAV ── */
+.topnav{height:52px;background:#fff;border-bottom:2px solid var(--y);display:flex;align-items:center;padding:0 24px;gap:4px;position:sticky;top:0;z-index:500}
+.topnav-brand{font-size:16px;font-weight:800;color:#111;letter-spacing:-0.03em;margin-right:16px;cursor:pointer}
+.topnav-brand span{color:var(--y)}
+.route-tab{padding:7px 16px;border-radius:6px;font-size:12px;font-weight:700;border:none;background:transparent;color:#888;cursor:pointer;transition:all 0.15s;letter-spacing:0.02em;text-transform:uppercase}
+.route-tab.active{background:#111;color:var(--y)}
+.route-tab:hover:not(.active){background:#f5f5f5;color:#111}
+.topnav-sep{flex:1}
+.topnav-user{display:flex;align-items:center;gap:10px;font-size:13px;color:#555}
+.topnav-avatar{width:30px;height:30px;border-radius:50%;background:var(--y);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#000}
+.badge-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:100px;font-size:10px;font-weight:700;letter-spacing:0.04em}
+
+/* ── APP BODY ── */
+.app-body{display:flex;flex:1;min-height:calc(100vh - 52px);width:100%}
+
+/* ── SIDEBAR ── */
+.sidebar{width:220px;min-width:220px;background:#111;border-right:none;padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto;flex-shrink:0;display:flex;flex-direction:column;margin:0}
+.sidebar-logo{padding:0 16px 16px;font-size:12px;font-weight:700;color:#333;letter-spacing:0.06em;text-transform:uppercase;border-bottom:1px solid #1a1a1a;margin-bottom:8px}
+.snav-group{font-size:9px;font-weight:700;color:#333;letter-spacing:0.1em;text-transform:uppercase;padding:12px 16px 4px}
+.snav-item{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;font-size:13px;font-weight:500;color:#555;cursor:pointer;transition:all 0.12s;border-left:2px solid transparent;gap:8px}
+.snav-item:hover{color:#ccc;background:rgba(255,255,255,0.03)}
+.snav-item.active{color:#fff;background:rgba(255,215,0,0.06);border-left-color:var(--y)}
+.snav-icon{font-size:11px;width:14px;flex-shrink:0;font-family:var(--mono);opacity:0.6}
+.snav-label{flex:1}
+.snav-badge{background:rgba(220,38,38,0.15);color:#ef4444;border:1px solid rgba(220,38,38,0.2);border-radius:100px;padding:1px 6px;font-size:9px;font-weight:700}
+.snav-badge.yellow{background:rgba(255,215,0,0.1);color:#ca8a04;border-color:rgba(255,215,0,0.2)}
+.sidebar-bottom{margin-top:auto;padding:16px;border-top:1px solid #1a1a1a}
+.sidebar-user{font-size:12px;font-weight:600;color:#fff;margin-bottom:2px}
+.sidebar-email{font-size:10px;color:#333}
+
+/* ── MAIN CONTENT ── */
+.main{flex:1;min-width:0;padding:28px 32px 60px;overflow-y:auto;background:var(--bg)}
+.page-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px}
+.page-title{font-size:22px;font-weight:800;color:#111;letter-spacing:-0.03em}
+.page-sub{font-size:12px;color:var(--f);margin-top:3px}
+
+/* ── STAT CARDS ── */
+.stats-grid{display:grid;gap:14px;margin-bottom:20px}
+.stats-4{grid-template-columns:repeat(4,1fr)}
+.stats-3{grid-template-columns:repeat(3,1fr)}
+.stats-2{grid-template-columns:repeat(2,1fr)}
+.stat-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:20px 22px;position:relative;overflow:hidden;transition:box-shadow 0.2s}
+.stat-card:hover{box-shadow:0 4px 20px rgba(0,0,0,0.06)}
+.stat-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;border-radius:0 0 12px 12px}
+.stat-card.y::after{background:var(--y)}
+.stat-card.g::after{background:var(--g)}
+.stat-card.r::after{background:var(--r)}
+.stat-card.b::after{background:var(--b)}
+.stat-card.o::after{background:var(--o)}
+.stat-label{font-size:10px;font-weight:700;color:var(--f);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px}
+.stat-value{font-size:26px;font-weight:800;color:#111;letter-spacing:-0.03em;line-height:1}
+.stat-value.y{color:#b45309}
+.stat-value.g{color:var(--g)}
+.stat-value.r{color:var(--r)}
+.stat-value.b{color:var(--b)}
+.stat-sub{font-size:11px;color:var(--f);margin-top:6px}
+.stat-trend{font-size:11px;font-weight:700;margin-top:4px}
+.stat-trend.up{color:var(--g)}
+.stat-trend.down{color:var(--r)}
+
+/* ── TABLE CARDS ── */
+.tcard{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:20px}
+.tcard-head{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.tcard-title{font-size:14px;font-weight:700;color:#111}
+.tcard-sub{font-size:11px;color:var(--f);margin-top:2px}
+.tcard-actions{display:flex;gap:8px;align-items:center;flex-shrink:0}
+table{width:100%;border-collapse:collapse}
+th{padding:10px 14px;font-size:10px;font-weight:700;color:var(--f);text-transform:uppercase;letter-spacing:0.07em;text-align:left;border-bottom:1px solid var(--border);background:#fafafa;white-space:nowrap}
+td{padding:12px 14px;font-size:13px;color:var(--m);border-bottom:1px solid #f5f5f5;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#fafafa}
+tr.flagged td{background:rgba(220,38,38,0.03)}
+tr.flagged:hover td{background:rgba(220,38,38,0.05)}
+
+/* ── TAGS ── */
+.tag{display:inline-flex;align-items:center;padding:2px 9px;border-radius:100px;font-size:10px;font-weight:700;white-space:nowrap;letter-spacing:0.02em}
+.tag.g{background:var(--gd);color:var(--g);border:1px solid rgba(22,163,74,0.15)}
+.tag.r{background:var(--rd);color:var(--r);border:1px solid rgba(220,38,38,0.15)}
+.tag.y{background:var(--yd);color:#b45309;border:1px solid rgba(255,215,0,0.25)}
+.tag.b{background:var(--bd);color:var(--b);border:1px solid rgba(37,99,235,0.15)}
+.tag.o{background:var(--od);color:var(--o);border:1px solid rgba(234,88,12,0.15)}
+.tag.gray{background:#f5f5f5;color:#666;border:1px solid var(--border)}
+
+/* ── MISC ── */
+.pip{width:7px;height:7px;border-radius:50%;display:inline-block;flex-shrink:0}
+.pip.g{background:var(--g)}
+.pip.r{background:var(--r)}
+.pip.y{background:#ca8a04}
+.pip.b{background:var(--b)}
+.mono{font-family:var(--mono);font-size:11px}
+.fw7{font-weight:700}
+.fw6{font-weight:600}
+.text-g{color:var(--g);font-weight:700}
+.text-r{color:var(--r);font-weight:700}
+.text-y{color:#b45309;font-weight:700}
+.text-b{color:var(--b);font-weight:700}
+.text-main{color:#111;font-weight:600}
+
+/* ── BUTTONS ── */
+.btn{padding:8px 18px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.15s;font-family:'Syne',sans-serif;border:none}
+.btn-y{background:var(--y);color:#000}
+.btn-y:hover{background:#FFE033;transform:translateY(-1px)}
+.btn-outline{background:transparent;border:1px solid var(--border2);color:#555}
+.btn-outline:hover{border-color:#111;color:#111}
+.btn-danger{background:var(--rd);color:var(--r);border:1px solid rgba(220,38,38,0.2)}
+.btn-danger:hover{background:rgba(220,38,38,0.15)}
+.btn-green{background:var(--gd);color:var(--g);border:1px solid rgba(22,163,74,0.2)}
+.btn-sm{padding:5px 12px;font-size:11px;border-radius:6px}
+
+/* ── FORMS ── */
+.form-group{margin-bottom:16px}
+.form-label{font-size:11px;font-weight:700;color:#555;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:6px;display:block}
+.form-input{width:100%;padding:10px 12px;background:#fff;border:1px solid var(--border2);border-radius:8px;font-size:13px;color:#111;transition:border-color 0.2s;outline:none;font-family:'Syne',sans-serif}
+.form-input:focus{border-color:var(--y)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* ── MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:2000;display:none;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+.modal-overlay.open{display:flex}
+.modal{background:#fff;border:1px solid var(--border);border-radius:16px;width:480px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.15)}
+.modal-head{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.modal-head h3{font-size:16px;font-weight:700}
+.modal-close{background:none;border:none;font-size:16px;color:#888;cursor:pointer;padding:4px;border-radius:6px}
+.modal-close:hover{background:#f5f5f5;color:#111}
+.modal-body{padding:24px}
+
+/* ── PROG BARS ── */
+.prog-wrap{margin-bottom:12px}
+.prog-top{display:flex;justify-content:space-between;font-size:11px;margin-bottom:5px;color:#555}
+.prog-bar{height:6px;background:#f0f0f0;border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;border-radius:3px;transition:width 0.5s}
+
+/* ── CHARTS ── */
+.bar-chart{display:flex;align-items:flex-end;gap:6px;height:80px;margin-top:12px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.bar-seg{width:100%;border-radius:3px 3px 0 0;min-height:3px}
+.bar-lbl{font-size:9px;color:var(--f);font-weight:500}
+
+/* ── ALERTS ── */
+.alert{padding:12px 16px;border-radius:8px;font-size:12px;line-height:1.6;margin-bottom:16px;display:flex;gap:10px;align-items:flex-start}
+.alert-y{background:rgba(255,215,0,0.08);border:1px solid rgba(255,215,0,0.3);color:#92400e}
+.alert-r{background:var(--rd);border:1px solid rgba(220,38,38,0.2);color:var(--r)}
+.alert-g{background:var(--gd);border:1px solid rgba(22,163,74,0.2);color:var(--g)}
+.alert-b{background:var(--bd);border:1px solid rgba(37,99,235,0.2);color:var(--b)}
+
+/* ── OPS SPECIFIC ── */
+.ops-section{background:#fff;border:1px solid var(--border);border-radius:12px;margin-bottom:20px;overflow:hidden}
+.ops-section-head{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;background:#fafafa}
+.risk-bar{height:8px;border-radius:4px;background:#f0f0f0;overflow:hidden;margin-top:4px}
+.risk-fill{height:100%;border-radius:4px}
+
+/* ── CHALLENGE CARDS ── */
+.challenge-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:14px;position:relative;overflow:hidden}
+.challenge-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.challenge-card.active-ch::before{background:var(--y)}
+.challenge-card.funded::before{background:var(--g)}
+.challenge-card.failed::before{background:var(--r)}
+
+/* ── DASHBOARD SPECIFIC ── */
+.equity-display{background:linear-gradient(135deg,#111 0%,#1a1a1a 100%);color:#fff;border-radius:12px;padding:24px;margin-bottom:20px}
+.equity-val{font-size:36px;font-weight:800;color:var(--y);letter-spacing:-0.03em}
+
+/* ── WEBSITE ── */
+#page-website{background:#fff}
+.site-nav{height:64px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 40px;gap:24px;position:sticky;top:0;z-index:100}
+.site-logo{font-size:20px;font-weight:800;letter-spacing:-0.03em;color:#111}
+.site-logo span{color:var(--y)}
+.site-links{display:flex;gap:24px;margin-left:8px}
+.site-link{font-size:13px;color:#888;cursor:pointer;font-weight:500;transition:color 0.15s;text-decoration:none}
+.site-link:hover{color:#111}
+.site-nav-btns{margin-left:auto;display:flex;gap:8px}
+.hero{min-height:85vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:80px 40px;background:linear-gradient(180deg,#fff 0%,#fafafa 100%);position:relative;overflow:hidden}
+.hero-mesh{position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 100%,rgba(255,215,0,0.08),transparent 70%);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,215,0,0.08);border:1px solid rgba(255,215,0,0.3);border-radius:100px;padding:6px 18px;margin-bottom:28px;font-size:11px;font-weight:700;color:#b45309;letter-spacing:0.06em;text-transform:uppercase}
+.hero h1{font-size:clamp(44px,7vw,88px);font-weight:800;line-height:1.01;letter-spacing:-0.05em;margin-bottom:20px;color:#111}
+.hero h1 .accent{color:#b45309;position:relative}
+.hero h1 .accent::after{content:'';position:absolute;bottom:4px;left:0;right:0;height:3px;background:var(--y);border-radius:2px}
+.hero p{font-size:17px;color:#888;line-height:1.7;max-width:500px;margin:0 auto 36px}
+.hero-cta{padding:14px 32px;background:#111;border:none;border-radius:10px;font-size:15px;font-weight:700;color:#fff;cursor:pointer;transition:all 0.2s;font-family:'Syne',sans-serif}
+.hero-cta:hover{background:var(--y);color:#000;transform:translateY(-2px)}
+.hero-sec{padding:14px 32px;background:transparent;border:1px solid var(--border2);border-radius:10px;font-size:15px;font-weight:600;color:#888;cursor:pointer;font-family:'Syne',sans-serif;transition:all 0.2s}
+.hero-sec:hover{border-color:#111;color:#111}
+.hero-stats{display:flex;justify-content:center;gap:60px;margin-top:64px;padding-top:40px;border-top:1px solid var(--border)}
+.hero-stat-val{font-size:30px;font-weight:800;color:#111;letter-spacing:-0.03em}
+.hero-stat-lbl{font-size:11px;color:var(--f);margin-top:3px;font-weight:500}
+.section{padding:100px 40px}
+.section-inner{max-width:1080px;margin:0 auto}
+.section-tag{font-size:10px;font-weight:700;color:#b45309;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:10px}
+.section h2{font-size:clamp(30px,4vw,52px);font-weight:800;letter-spacing:-0.04em;margin-bottom:12px;color:#111}
+.section-sub{font-size:15px;color:#888;line-height:1.7}
+.pricing-card{background:#111;border-radius:16px;overflow:hidden;color:#fff}
+.pricing-head{padding:28px 32px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1a1a1a}
+.pricing-name{font-size:12px;color:#555;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px}
+.pricing-size{font-size:28px;font-weight:800;color:#fff}
+.pricing-price-label{font-size:11px;color:#555;margin-bottom:2px;text-align:right}
+.pricing-price-val{font-size:44px;font-weight:800;color:var(--y);letter-spacing:-0.03em;line-height:1}
+.pricing-rules{padding:24px 32px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;border-bottom:1px solid #1a1a1a}
+.rule-box{background:#0a0a0a;border:1px solid #1a1a1a;border-radius:8px;padding:12px 14px}
+.rule-key{font-size:9px;color:#555;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:5px;font-weight:700}
+.rule-val{font-size:14px;font-weight:700;color:#fff}
+.pricing-footer{padding:20px 32px}
+.purchase-btn{width:100%;padding:14px;background:var(--y);border:none;border-radius:10px;font-size:15px;font-weight:700;color:#000;cursor:pointer;transition:all 0.2s;font-family:'Syne',sans-serif}
+.purchase-btn:hover{background:#FFE033;transform:translateY(-1px)}
+.steps-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:40px}
+.step-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:28px;position:relative;overflow:hidden}
+.step-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--y),transparent)}
+.step-num{font-size:10px;font-weight:700;color:#b45309;letter-spacing:0.1em;margin-bottom:10px}
+.step-icon{font-size:22px;margin-bottom:10px}
+.step-title{font-size:16px;font-weight:700;margin-bottom:8px;color:#111}
+.step-desc{font-size:13px;color:#888;line-height:1.7}
+.payouts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:28px}
+.payout-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px 18px;display:flex;align-items:center;gap:12px}
+.payout-icon{width:36px;height:36px;border-radius:50%;background:var(--gd);border:1px solid rgba(22,163,74,0.2);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--g);flex-shrink:0}
+.payout-amount{font-size:18px;font-weight:800;color:var(--g)}
+.payout-meta{font-size:10px;color:var(--f);margin-top:2px}
+.faq-list{margin-top:36px;display:flex;flex-direction:column;gap:8px}
+.faq-item{background:#fff;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.faq-q{padding:16px 20px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.faq-q span{font-size:14px;font-weight:600;color:#111}
+.faq-toggle{font-size:18px;color:var(--y);transition:transform 0.2s}
+.faq-a{font-size:13px;color:#888;line-height:1.8;padding:0 20px 16px;border-top:1px solid var(--border)}
+.site-footer{background:#111;padding:60px 40px 30px;color:#fff}
+.footer-inner{max-width:1080px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-brand{font-size:16px;font-weight:800;margin-bottom:12px}
+.footer-brand span{color:var(--y)}
+.footer-desc{font-size:13px;color:#444;line-height:1.7;max-width:240px}
+.footer-col-title{font-size:10px;font-weight:700;color:#333;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:12px}
+.footer-link{font-size:12px;color:#333;margin-bottom:8px;cursor:pointer;display:block;transition:color 0.2s}
+.footer-link:hover{color:#888}
+.footer-bottom{border-top:1px solid #1a1a1a;padding-top:20px;display:flex;justify-content:space-between}
+.footer-copy{font-size:11px;color:#222}
+
+/* ── CHECKOUT ── */
+.co-summary{background:#f9f9f9;border:1px solid var(--border);border-radius:10px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.co-price{font-size:32px;font-weight:800;color:#111}
+.pay-btn{width:100%;padding:13px;background:#111;border:none;border-radius:8px;font-size:14px;font-weight:700;color:#fff;cursor:pointer;font-family:'Syne',sans-serif;transition:all 0.2s;margin-top:8px}
+.pay-btn:hover{background:var(--y);color:#000}
+.pay-btn:disabled{opacity:0.4;cursor:not-allowed}
+.success-state{padding:44px 28px;text-align:center}
+.success-icon{width:60px;height:60px;border-radius:50%;background:var(--gd);border:2px solid rgba(22,163,74,0.3);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-size:24px;color:var(--g)}
+.success-detail{background:#fafafa;border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin-bottom:18px;text-align:left}
+.srow{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}
+.srow:last-child{margin-bottom:0}
+
+/* ── CH TABS ── */
+.ch-tabs{display:flex;gap:6px;justify-content:center;margin-bottom:20px}
+.ch-tab{padding:10px 24px;border-radius:8px;border:1px solid var(--border);background:transparent;font-size:13px;font-weight:600;color:#888;cursor:pointer;font-family:'Syne',sans-serif;transition:all 0.2s;position:relative}
+.ch-tab.active{background:#111;color:var(--y);border-color:#111}
+.ch-tab .badge{position:absolute;top:-8px;right:-8px;background:var(--g);color:#fff;font-size:9px;font-weight:700;padding:2px 7px;border-radius:4px}
+.size-tabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+.sz-tab{padding:10px 18px;border-radius:8px;border:1px solid var(--border);background:transparent;font-size:13px;font-weight:600;color:#888;cursor:pointer;font-family:'Syne',sans-serif;transition:all 0.2s}
+.sz-tab.active{background:rgba(255,215,0,0.08);border-color:rgba(255,215,0,0.4);color:#b45309}
+
+/* ── WEBHOOK LOG ── */
+.wh-log{border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#fafafa;font-family:var(--mono)}
+.wh-row{display:grid;grid-template-columns:10px 180px 60px 1fr 60px;gap:0;padding:9px 14px;border-bottom:1px solid #f0f0f0;align-items:center;font-size:11px}
+.wh-row:last-child{border-bottom:none}
+.wh-head{background:#f5f5f5;font-size:9px;font-weight:700;color:var(--f);letter-spacing:0.08em;padding:8px 14px;border-bottom:1px solid var(--border)}
+
+/* ── ANIM ── */
+@keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:0.3}}
+@keyframes slideIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.page.active .main>*{animation:slideIn 0.3s ease both}
+.pulsing{animation:pulse-dot 2s infinite}
+</style>
+</head>
+<body>
+
+<!-- ═══ LOGIN PAGE ═══ -->
+<div id="page-login" style="display:none">
+  <div class="login-bg"></div>
+  <div class="login-grid"></div>
+  <div class="login-box">
+    <div class="login-logo">Forex<span>Ops</span> Pro</div>
+    <div class="login-back" onclick="showWebsite()">← Back to website</div>
+    <div class="login-sub">Select your role and sign in below</div>
+    <div class="login-creds-box">
+      <div class="login-creds-title">🔑 Demo Credentials — click any row to auto-fill</div>
+      <div class="login-cred-row" onclick="fillCreds('trader','trader@forexopspro.com','demo1234')">
+        <span class="login-cred-lbl">Trader Portal</span>
+        <span class="login-cred-val">trader@forexopspro.com / demo1234</span>
+      </div>
+      <div class="login-cred-row" onclick="fillCreds('admin','snyman4d@gmail.com','admin2026')">
+        <span class="login-cred-lbl">Admin Panel</span>
+        <span class="login-cred-val">snyman4d@gmail.com / admin2026</span>
+      </div>
+      <div class="login-cred-row" onclick="fillCreds('ops','ops@forexopspro.com','ops2026')">
+        <span class="login-cred-lbl">Operations / CRM</span>
+        <span class="login-cred-val">ops@forexopspro.com / ops2026</span>
+      </div>
+    </div>
+    <div class="login-tabs" id="login-tabs">
+      <button class="login-tab active" onclick="setLoginRole('trader',this)">Trader</button>
+      <button class="login-tab" onclick="setLoginRole('admin',this)">Admin</button>
+      <button class="login-tab" onclick="setLoginRole('ops',this)">Operations</button>
+    </div>
+    <div class="lform-group">
+      <label class="lform-label">Email Address</label>
+      <input class="lform-input" id="l-email" type="email" placeholder="trader@forexopspro.com" oninput="checkLogin()"/>
+    </div>
+    <div class="lform-group">
+      <label class="lform-label">Password</label>
+      <input class="lform-input" id="l-pass" type="password" placeholder="••••••••" oninput="checkLogin()"/>
+    </div>
+    <button class="lbtn" id="login-btn" onclick="doLogin()">Sign In →</button>
+    <div class="login-hint" style="color:#222;margin-top:12px">Or click a credential row above to auto-fill and sign in</div>
+  </div>
+</div>
+
+<!-- ═══ APP SHELL ═══ -->
+<div id="app-shell" style="display:none">
+  <nav class="topnav">
+    <div class="topnav-brand" onclick="goHome()">Forex<span>Ops</span> Pro</div>
+    <button class="route-tab active" id="tab-dashboard" onclick="setRoute('dashboard')">Dashboard</button>
+    <button class="route-tab" id="tab-admin" onclick="setRoute('admin')" style="display:none">Admin</button>
+    <button class="route-tab" id="tab-ops" onclick="setRoute('ops')" style="display:none">Operations</button>
+    <div class="topnav-sep"></div>
+    <div class="topnav-user">
+      <span id="topnav-name">FX_Maverick</span>
+      <div class="topnav-avatar" id="topnav-av">FM</div>
+      <button onclick="doLogout()" style="margin-left:8px;padding:6px 14px;border:1px solid #ddd;border-radius:6px;background:#fff;font-size:11px;font-weight:700;color:#555;cursor:pointer;font-family:'Syne',sans-serif;transition:all 0.15s" onmouseover="this.style.background='#111';this.style.color='#fff'" onmouseout="this.style.background='#fff';this.style.color='#555'">Log Out</button>
+    </div>
+  </nav>
+  <div class="app-body">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main" id="main-content"></main>
+  </div>
+</div>
+
+<!-- ═══ WEBSITE PAGE ═══ -->
+<div id="page-website" style="display:none">
+  <nav class="site-nav">
+    <div class="site-logo">Forex<span>Ops</span> Pro</div>
+    <div class="site-links">
+      <a class="site-link" onclick="scrollSite('pricing')">Pricing</a>
+      <a class="site-link" onclick="scrollSite('howitworks')">How It Works</a>
+      <a class="site-link" onclick="scrollSite('payouts')">Payouts</a>
+      <a class="site-link" onclick="scrollSite('faq')">FAQ</a>
+    </div>
+    <div class="site-nav-btns">
+      <button class="btn btn-outline" onclick="showLogin()">Login</button>
+      <button class="btn btn-y" onclick="scrollSite('pricing')">Get Funded →</button>
+    </div>
+  </nav>
+  <section class="hero">
+    <div class="hero-mesh"></div>
+    <div style="position:relative;z-index:1">
+      <div class="hero-badge"><span class="pulsing" style="width:6px;height:6px;border-radius:50%;background:var(--g);display:inline-block"></span> PROP TRADING PLATFORM</div>
+      <h1>Trade With Up To<br><span class="accent">$200,000</span></h1>
+      <p>Prove your trading edge. Pass our evaluation and trade with our capital. Keep 80% of every dollar you earn.</p>
+      <div style="display:flex;gap:12px;justify-content:center">
+        <button class="hero-cta" onclick="scrollSite('pricing')">Start Your Challenge →</button>
+        <button class="hero-sec" onclick="scrollSite('howitworks')">How It Works ↓</button>
+      </div>
+      <div class="hero-stats">
+        <div><div class="hero-stat-val">$4.2M+</div><div class="hero-stat-lbl">Paid Out</div></div>
+        <div><div class="hero-stat-val">8,400+</div><div class="hero-stat-lbl">Funded Traders</div></div>
+        <div><div class="hero-stat-val">80%</div><div class="hero-stat-lbl">Profit Split</div></div>
+        <div><div class="hero-stat-val">24hr</div><div class="hero-stat-lbl">Payout Speed</div></div>
+      </div>
+    </div>
+  </section>
+  <div id="pricing" class="section" style="background:#fafafa">
+    <div class="section-inner">
+      <div style="text-align:center;margin-bottom:44px">
+        <div class="section-tag">PRICING</div>
+        <h2>Choose Your Challenge</h2>
+        <p class="section-sub" style="margin:0 auto;max-width:440px">Simple pricing. Clear rules. No surprises.</p>
+      </div>
+      <div class="ch-tabs">
+        <button class="ch-tab active" onclick="setChType(0,this)">1-Step Flex <span class="badge">Popular</span></button>
+        <button class="ch-tab" onclick="setChType(1,this)">2-Step Classic</button>
+      </div>
+      <div class="size-tabs" id="site-sizes"></div>
+      <div id="site-pricing-card"></div>
+    </div>
+  </div>
+  <div id="howitworks" class="section">
+    <div class="section-inner">
+      <div class="section-tag">HOW IT WORKS</div>
+      <h2>Four Steps to Funded</h2>
+      <div class="steps-grid">
+        <div class="step-card"><div class="step-num">01</div><div class="step-icon">⊞</div><div class="step-title">Choose Your Challenge</div><div class="step-desc">Pick your account size and evaluation type. 1-Step for speed, 2-Step for more flexibility.</div></div>
+        <div class="step-card"><div class="step-num">02</div><div class="step-icon">◎</div><div class="step-title">Prove Your Skills</div><div class="step-desc">Trade with simulated capital. Hit your profit target while staying within drawdown limits.</div></div>
+        <div class="step-card"><div class="step-num">03</div><div class="step-icon" style="color:var(--y)">$</div><div class="step-title">Get Funded</div><div class="step-desc">Pass and receive your funded account. Trade with up to $200K in simulated capital.</div></div>
+        <div class="step-card"><div class="step-num">04</div><div class="step-icon">↗</div><div class="step-title">Get Paid</div><div class="step-desc">Request payouts bi-weekly via bank wire or crypto. 80% goes directly to you — every time.</div></div>
+      </div>
+    </div>
+  </div>
+  <div id="payouts" class="section" style="background:#fafafa">
+    <div class="section-inner">
+      <div class="section-tag">PAYOUTS</div>
+      <h2>We Pay. Every Time.</h2>
+      <div class="payouts-grid">
+        <div class="payout-card"><div class="payout-icon">✓</div><div><div class="payout-amount">$3,877</div><div class="payout-meta">A.M. · Apr 5 · Bank Wire</div></div></div>
+        <div class="payout-card"><div class="payout-icon">✓</div><div><div class="payout-amount">$1,920</div><div class="payout-meta">K.T. · Apr 3 · Crypto</div></div></div>
+        <div class="payout-card"><div class="payout-icon">✓</div><div><div class="payout-amount">$3,840</div><div class="payout-meta">O.H. · Mar 28 · Bank Wire</div></div></div>
+        <div class="payout-card"><div class="payout-icon">✓</div><div><div class="payout-amount">$1,680</div><div class="payout-meta">M.S. · Mar 25 · Crypto</div></div></div>
+        <div class="payout-card"><div class="payout-icon">✓</div><div><div class="payout-amount">$4,200</div><div class="payout-meta">J.R. · Mar 21 · Bank Wire</div></div></div>
+        <div class="payout-card"><div class="payout-icon">✓</div><div><div class="payout-amount">$2,560</div><div class="payout-meta">S.K. · Mar 18 · Crypto</div></div></div>
+      </div>
+      <div style="text-align:center;margin-top:24px">
+        <span style="display:inline-flex;align-items:center;gap:8px;background:var(--gd);border:1px solid rgba(22,163,74,0.2);border-radius:8px;padding:10px 20px;font-size:14px;font-weight:700;color:var(--g)">● $4.2M+ Total Paid Out</span>
+      </div>
+    </div>
+  </div>
+  <div id="faq" class="section">
+    <div class="section-inner" style="max-width:700px">
+      <div class="section-tag">FAQ</div>
+      <h2>Common Questions</h2>
+      <div class="faq-list" id="faq-list"></div>
+    </div>
+  </div>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div><div class="footer-brand">Forex<span>Ops</span> Pro</div><div class="footer-desc">Empowering skilled traders with simulated capital. Keep 80% of your profits.</div></div>
+        <div><div class="footer-col-title">Platform</div><a class="footer-link">1-Step Challenge</a><a class="footer-link">2-Step Classic</a><a class="footer-link">Pricing</a></div>
+        <div><div class="footer-col-title">Company</div><a class="footer-link">About Us</a><a class="footer-link">Blog</a><a class="footer-link">Contact</a></div>
+        <div><div class="footer-col-title">Legal</div><a class="footer-link">Terms of Service</a><a class="footer-link">Privacy Policy</a><a class="footer-link">Risk Disclosure</a></div>
+      </div>
+      <div class="footer-bottom"><div class="footer-copy">© 2026 ForexOps Pro. All rights reserved.</div></div>
+      <div style="margin-top:12px;font-size:10px;color:#1a1a1a;line-height:1.7">All accounts are demo accounts with simulated funds. Trading is conducted in a simulated environment.</div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══ CHECKOUT MODAL ═══ -->
+<div class="modal-overlay" id="checkout-modal">
+  <div class="modal" id="checkout-modal-inner"></div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════
+   DATA
+═══════════════════════════════════════════════════ */
+const CHALLENGES=[
+  {name:"1-Step Flex",tag:"Popular",sizes:[
+    {s:"$5,000",p:39},{s:"$10,000",p:79},{s:"$25,000",p:149},{s:"$50,000",p:299},{s:"$100,000",p:549},{s:"$200,000",p:999}
+  ],rules:{"Profit Target":"8%","Max DD":"4% (Static)","Daily DD":"2%","Min Days":"3","Time Limit":"Unlimited","Leverage":"1:100","Profit Split":"80%","Payout":"Bi-weekly","News":"Allowed","EAs":"Allowed"}},
+  {name:"2-Step Classic",tag:"Best Value",sizes:[
+    {s:"$5,000",p:29},{s:"$10,000",p:59},{s:"$25,000",p:119},{s:"$50,000",p:229},{s:"$100,000",p:449},{s:"$200,000",p:799}
+  ],rules:{"Profit Target":"8% / 5%","Max DD":"10% (Static)","Daily DD":"5%","Min Days":"3","Time Limit":"Unlimited","Leverage":"1:100","Profit Split":"80%","Payout":"Bi-weekly","News":"Allowed","EAs":"Allowed"}},
+];
+
+let TRADER_ACCOUNTS=[
+  {id:"CH-UGREUZXC",size:"$200,000",type:"1-Step Flex",phase:"Phase 1",status:"Active",equity:200000,balance:200000,pnl:0,dailyPnl:0,target:8,dd:0,maxDD:4,days:0,minDays:3,platform:"MT5",server:"ForexOpsPro-Live",mt5:"80042198",pass:"Fx#921"},
+  {id:"CH-32X361RV",size:"$50,000",type:"1-Step Flex",phase:"Phase 1",status:"Active",equity:50000,balance:50000,pnl:0,dailyPnl:0,target:8,dd:0,maxDD:4,days:0,minDays:3,platform:"MT5",server:"ForexOpsPro-Live",mt5:"80031142",pass:"Fx#733"},
+  {id:"VTX-850042",size:"$50,000",type:"1-Step Flex",phase:"Funded",status:"Active",equity:54847.30,balance:54974.70,pnl:4847.30,dailyPnl:-127.40,target:8,dd:3.1,maxDD:4,days:27,minDays:3,platform:"MT5",server:"ForexOpsPro-Funded",mt5:"80058801",pass:"Fx#882"},
+];
+
+const TRADE_HISTORY=[
+  {symbol:"NASDAQ",dir:"Buy",lots:1.25,open:18442.50,close:18594.00,pnl:1892.50,date:"Apr 4",account:"VTX-850042"},
+  {symbol:"EURUSD",dir:"Buy",lots:2.00,open:1.08420,close:1.08740,pnl:640.00,date:"Apr 3",account:"VTX-850042"},
+  {symbol:"XAUUSD",dir:"Sell",lots:0.75,open:2655.40,close:2659.56,pnl:-312.00,date:"Apr 3",account:"VTX-850042"},
+  {symbol:"GBPUSD",dir:"Buy",lots:1.50,open:1.28200,close:1.28640,pnl:660.00,date:"Apr 2",account:"VTX-850042"},
+  {symbol:"US30",dir:"Sell",lots:1.00,open:39120,close:38980,pnl:1400.00,date:"Apr 1",account:"VTX-850042"},
+  {symbol:"EURUSD",dir:"Buy",lots:0.80,open:1.07810,close:1.08050,pnl:192.00,date:"Mar 31",account:"VTX-850042"},
+  {symbol:"XAUUSD",dir:"Buy",lots:1.00,open:2612.00,close:2638.40,pnl:2640.00,date:"Mar 28",account:"VTX-850042"},
+];
+
+// ADMIN DATA
+const ADMIN_TRADERS=[
+  {id:"T001",name:"Alex Morgan",email:"alex.m@gmail.com",country:"US",avatar:"AM",accounts:3,equity:131467,pnl:6467,risk:"Low",riskScore:12,status:"Active",kyc:"Verified",joined:"Jan 14, 2026",ip:"103.21.244.15"},
+  {id:"T002",name:"Kenji Tanaka",email:"k.tanaka@yahoo.com",country:"JP",avatar:"KT",accounts:2,equity:76420,pnl:1420,risk:"Low",riskScore:8,status:"Active",kyc:"Verified",joined:"Feb 2, 2026",ip:"49.207.88.12"},
+  {id:"T003",name:"Sofia Petrov",email:"s.petrov@mail.ru",country:"RU",avatar:"SP",accounts:1,equity:48200,pnl:-1800,risk:"Elevated",riskScore:45,status:"Active",kyc:"Verified",joined:"Jan 20, 2026",ip:"192.168.1.10"},
+  {id:"T004",name:"Chen Wei Lin",email:"cwlin@temp.biz",country:"CN",avatar:"CW",accounts:1,equity:0,pnl:-10000,risk:"Critical",riskScore:91,status:"Disabled",kyc:"Failed",joined:"Mar 1, 2026",ip:"192.168.1.10"},
+  {id:"T005",name:"Viktor Novak",email:"vnovak@temp.io",country:"CZ",avatar:"VN",accounts:2,equity:98400,pnl:-600,risk:"High",riskScore:78,status:"Flagged",kyc:"Pending",joined:"Feb 15, 2026",ip:"192.168.1.10"},
+  {id:"T006",name:"FX_Maverick",email:"trader@email.com",country:"ZA",avatar:"FM",accounts:3,equity:254847,pnl:4847,risk:"Low",riskScore:5,status:"Active",kyc:"Verified",joined:"Nov 1, 2025",ip:"105.112.140.205"},
+];
+
+const ADMIN_ACCOUNTS=[
+  {id:"VTX-850042",trader:"Alex Morgan",size:"$50,000",phase:"Funded",equity:54847,pnl:4847,dailyPnl:-127,platform:"MT5",risk:"Low",status:"Active"},
+  {id:"VTX-850038",trader:"Alex Morgan",size:"$25,000",phase:"Phase 2",equity:26420,pnl:1420,dailyPnl:312,platform:"cTrader",risk:"Low",status:"Active"},
+  {id:"VTX-850035",trader:"Kenji Tanaka",size:"$100,000",phase:"Phase 2",equity:101420,pnl:1420,dailyPnl:0,platform:"MT5",risk:"Low",status:"Active"},
+  {id:"VTX-850020",trader:"Chen Wei Lin",size:"$100,000",phase:"Failed",equity:0,pnl:-10000,dailyPnl:0,platform:"MT5",risk:"Critical",status:"Disabled"},
+  {id:"VTX-850039",trader:"Viktor Novak",size:"$200,000",phase:"Phase 1",equity:98400,pnl:-600,dailyPnl:0,platform:"MT5",risk:"High",status:"Flagged"},
+];
+
+const PAYOUT_QUEUE=[
+  {id:"PQ-401",trader:"Alex Morgan",account:"VTX-850042",profit:4847,status:"Pending",reason:""},
+  {id:"PQ-402",trader:"Kenji Tanaka",account:"VTX-850035",profit:1420,status:"Approved",reason:""},
+  {id:"PQ-403",trader:"Viktor Novak",account:"VTX-850039",profit:0,status:"Flagged",reason:"Consistency rule — 78% profit in single session"},
+];
+
+const RECENT_ACTIVITY=[
+  {type:"account_provisioned",id:"CH-UGREUZXC",ts:"4/19/2026, 3:22:00 PM",color:"g"},
+  {type:"account_provisioned",id:"CH-32X361RV",ts:"4/19/2026, 3:21:07 PM",color:"g"},
+  {type:"coupon_updated",id:"coupon",ts:"4/2/2026, 7:13:04 AM",color:"y"},
+  {type:"payment_rejected",id:"payment_order",ts:"3/29/2026, 4:53:40 PM",color:"r"},
+  {type:"account_enable",id:"account",ts:"3/23/2026, 6:02:18 PM",color:"g"},
+];
+
+// OPS DATA
+const OPS_TRADERS=[
+  {id:"DEMO",name:"Alex Thornton",email:"a.thornton@gmail.com",country:"UK",avatar:"AT",accountSize:200000,pnl:15200,riskScore:82,riskLevel:"High",stage:"flagged",payoutEligibility:"Under Review",hasViolation:true,ip:"192.168.1.10",cids:["T001","T004","T006"]},
+  {id:"T001",name:"Marcus Chen",email:"m.chen@gmail.com",country:"SG",avatar:"MC",accountSize:200000,pnl:18320,riskScore:12,riskLevel:"Low",stage:"active",payoutEligibility:"Eligible",hasViolation:false,ip:"103.21.244.15",cids:[]},
+  {id:"T002",name:"Priya Nair",email:"priya.n@outlook.com",country:"IN",avatar:"PN",accountSize:100000,pnl:12100,riskScore:8,riskLevel:"Low",stage:"passed",payoutEligibility:"Eligible",hasViolation:false,ip:"49.207.88.12",cids:[]},
+  {id:"T003",name:"Jordan Rivers",email:"jrivers@yahoo.com",country:"US",avatar:"JR",accountSize:100000,pnl:-8200,riskScore:45,riskLevel:"Elevated",stage:"failed",payoutEligibility:"Not Eligible",hasViolation:true,ip:"172.16.0.5",cids:[]},
+  {id:"T004",name:"Elena Volkova",email:"e.volkova@mail.ru",country:"RU",avatar:"EV",accountSize:0,pnl:0,riskScore:72,riskLevel:"High",stage:"signup",payoutEligibility:"Not Eligible",hasViolation:false,ip:"192.168.1.10",cids:["DEMO","T006"]},
+  {id:"T005",name:"Kofi Asante",email:"k.asante@proton.me",country:"GH",avatar:"KA",accountSize:400000,pnl:38400,riskScore:5,riskLevel:"Low",stage:"active",payoutEligibility:"Eligible",hasViolation:false,ip:"203.0.113.4",cids:[]},
+  {id:"T006",name:"Dmitri Volkov",email:"dvolkov@temp.io",country:"RU",avatar:"DV",accountSize:200000,pnl:-4800,riskScore:91,riskLevel:"Critical",stage:"flagged",payoutEligibility:"Under Review",hasViolation:true,ip:"192.168.1.10",cids:["DEMO","T004"]},
+  {id:"T007",name:"Amara Diallo",email:"a.diallo@gmail.com",country:"SN",avatar:"AD",accountSize:50000,pnl:3100,riskScore:18,riskLevel:"Low",stage:"active",payoutEligibility:"Not Eligible",hasViolation:false,ip:"198.51.100.7",cids:[]},
+  {id:"T008",name:"Wei Zhang",email:"wzhang@corp.com",country:"CN",avatar:"WZ",accountSize:200000,pnl:24800,riskScore:3,riskLevel:"Low",stage:"passed",payoutEligibility:"Eligible",hasViolation:false,ip:"192.0.2.44",cids:[]},
+  {id:"T010",name:"Fatima Al-Hassan",email:"f.alhassan@gmail.com",country:"AE",avatar:"FA",accountSize:100000,pnl:7200,riskScore:22,riskLevel:"Elevated",stage:"active",payoutEligibility:"Under Review",hasViolation:true,ip:"10.1.1.99",cids:[]},
+];
+
+const RULE_VIOLATIONS=[
+  {id:"RV-001",trader:"Jordan Rivers",rule:"Max Daily Loss",severity:"High",detection:"Auto",ts:"08 Nov 2024 14:22",accountId:"MT5-8809",detail:"Loss of $5,100 on $50,000 account exceeded 10% daily limit"},
+  {id:"RV-002",trader:"Dmitri Volkov",rule:"Consistency Rule",severity:"High",detection:"Auto",ts:"09 Nov 2024 07:01",accountId:"MT5-8817",detail:"78% of total profit generated in a single trading session"},
+  {id:"RV-003",trader:"Fatima Al-Hassan",rule:"Lot Size Limit",severity:"Medium",detection:"Auto",ts:"11 Nov 2024 11:45",accountId:"MT5-8840",detail:"Lot size 4.5 exceeded max 4.0 on XAUUSD"},
+  {id:"RV-004",trader:"Dmitri Volkov",rule:"Multi-Account Use",severity:"High",detection:"Manual",ts:"09 Nov 2024 07:05",accountId:"MT5-8817",detail:"IP 192.168.1.10 linked to 3 accounts — device fingerprint match"},
+  {id:"RV-005",trader:"Fatima Al-Hassan",rule:"Weekend Holding",severity:"Low",detection:"Auto",ts:"10 Nov 2024 00:01",accountId:"MT5-8840",detail:"EURUSD position held over Saturday market close"},
+  {id:"RV-006",trader:"Jordan Rivers",rule:"Stop Loss Required",severity:"Medium",detection:"Auto",ts:"07 Nov 2024 09:30",accountId:"MT5-8809",detail:"3 consecutive trades without stop loss on GBPUSD"},
+];
+
+const OPS_PAYOUT_QUEUE=[
+  {id:"PQ-001",trader:"Kofi Asante",accountId:"MT5-8822",profit:12400,status:"Pending",reason:""},
+  {id:"PQ-002",trader:"Priya Nair",accountId:"MT5-8815",profit:7100,status:"Approved",reason:""},
+  {id:"PQ-003",trader:"Wei Zhang",accountId:"MT5-8831",profit:9800,status:"Approved",reason:""},
+  {id:"PQ-004",trader:"Marcus Chen",accountId:"MT5-8821",profit:4320,status:"Pending",reason:""},
+  {id:"PQ-005",trader:"Jordan Rivers",accountId:"MT5-8809",profit:0,status:"Flagged",reason:"Daily loss limit breached — challenge invalidated"},
+  {id:"PQ-006",trader:"Dmitri Volkov",accountId:"MT5-8817",profit:0,status:"Flagged",reason:"Consistency rule failed — 78% profit in single session"},
+  {id:"PQ-007",trader:"Fatima Al-Hassan",accountId:"MT5-8840",profit:2200,status:"Flagged",reason:"Account under compliance review — IP cluster detected"},
+];
+
+const OPS_TRADES=[
+  {id:"TM-001",user:"Marcus Chen",account:"MT5-8821",symbol:"EURUSD",direction:"Buy",lots:1.50,pnl:4320,violation:"No",violationDetail:""},
+  {id:"TM-002",user:"Priya Nair",account:"MT5-8815",symbol:"GBPUSD",direction:"Buy",lots:2.00,pnl:7100,violation:"No",violationDetail:""},
+  {id:"TM-003",user:"Jordan Rivers",account:"MT5-8809",symbol:"XAUUSD",direction:"Sell",lots:3.00,pnl:-5100,violation:"Yes",violationDetail:"Max daily loss breached"},
+  {id:"TM-004",user:"Kofi Asante",account:"MT5-8822",symbol:"EURUSD",direction:"Buy",lots:0.75,pnl:12400,violation:"No",violationDetail:""},
+  {id:"TM-005",user:"Dmitri Volkov",account:"MT5-8817",symbol:"BTCUSD",direction:"Buy",lots:5.00,pnl:-800,violation:"Yes",violationDetail:"Copied trade — multi-account fingerprint"},
+  {id:"TM-006",user:"Amara Diallo",account:"MT5-8834",symbol:"USDJPY",direction:"Sell",lots:0.50,pnl:1100,violation:"No",violationDetail:""},
+  {id:"TM-007",user:"Wei Zhang",account:"MT5-8831",symbol:"NASDAQ",direction:"Buy",lots:1.25,pnl:9800,violation:"No",violationDetail:""},
+  {id:"TM-008",user:"Fatima Al-Hassan",account:"MT5-8840",symbol:"XAUUSD",direction:"Buy",lots:4.50,pnl:2200,violation:"Yes",violationDetail:"Lot size exceeded (max 4.0)"},
+  {id:"TM-009",user:"Alex Thornton",account:"MT5-DEMO",symbol:"EURUSD",direction:"Buy",lots:2.00,pnl:5200,violation:"Yes",violationDetail:"Consistency rule — 94% single session"},
+];
+
+const OPS_LOGINS=[
+  {id:"PL-001",user:"Marcus Chen",email:"m.chen@gmail.com",ip:"103.21.244.15",device:"Desktop",browser:"Chrome",os:"macOS",status:"success",ts:"2024-11-12 09:10:22"},
+  {id:"PL-002",user:"Priya Nair",email:"priya.n@outlook.com",ip:"49.207.88.12",device:"Desktop",browser:"Chrome",os:"Windows",status:"success",ts:"2024-11-12 07:55:00"},
+  {id:"PL-003",user:"Jordan Rivers",email:"jrivers@yahoo.com",ip:"172.16.0.5",device:"Desktop",browser:"Firefox",os:"Windows",status:"success",ts:"2024-11-08 10:25:14"},
+  {id:"PL-004",user:"Dmitri Volkov",email:"dvolkov@temp.io",ip:"192.168.1.10",device:"Desktop",browser:"Chrome",os:"Linux",status:"success",ts:"2024-11-09 01:55:30"},
+  {id:"PL-005",user:"Kofi Asante",email:"k.asante@proton.me",ip:"203.0.113.4",device:"Mobile",browser:"Safari",os:"iOS",status:"success",ts:"2024-11-12 05:50:00"},
+  {id:"PL-006",user:"Elena Volkova",email:"e.volkova@mail.ru",ip:"192.168.1.10",device:"Desktop",browser:"Chrome",os:"Windows",status:"success",ts:"2024-11-07 16:40:00"},
+  {id:"PL-007",user:"Alex Thornton",email:"a.thornton@gmail.com",ip:"192.168.1.10",device:"Desktop",browser:"Chrome",os:"Windows",status:"success",ts:"2024-11-10 07:58:11"},
+  {id:"PL-008",user:"Dmitri Volkov",email:"dvolkov@temp.io",ip:"185.220.101.44",device:"Desktop",browser:"Tor Browser",os:"Linux",status:"success",ts:"2024-11-08 23:12:00"},
+];
+
+const AUDIT_LOG=[
+  {ts:"2026-04-19 09:14:02",action:"Account provisioned — FX_Maverick, CH-UGREUZXC ($200K)",result:"MT5 credentials sent",color:"g"},
+  {ts:"2026-04-19 09:13:40",action:"Payment received — FX_Maverick ($999 — 1-Step $200K)",result:"Stripe PI_4x9bQ confirmed",color:"g"},
+  {ts:"2026-04-02 07:13:04",action:"Coupon FLAT20 updated — 20% off all challenges",result:"Active — expires Apr 30",color:"y"},
+  {ts:"2026-03-29 04:53:40",action:"Payment rejected — card declined (T004)",result:"Retry queued",color:"r"},
+  {ts:"2026-03-23 06:02:18",action:"Account enabled — VTX-850042 (Alex Morgan) funded",result:"Phase → Funded",color:"g"},
+  {ts:"2026-02-15 11:30:00",action:"Risk flag triggered — Dmitri Volkov, score 91",result:"Account frozen, compliance alerted",color:"r"},
+  {ts:"2026-01-20 14:30:44",action:"Challenge failed — Jordan Rivers, daily loss breached",result:"Account locked, ticket created",color:"r"},
+];
+
+const FAQS_DATA=[
+  {q:"What is a prop firm challenge?",a:"A prop firm challenge is an evaluation where you trade simulated capital to prove your skills. Pass and you receive a funded account — we provide the capital, you keep 80% of the profits."},
+  {q:"How does the 1-Step Flex work?",a:"Reach an 8% profit target while keeping daily drawdown under 2% and max drawdown under 4%. No time limit. Minimum 3 trading days."},
+  {q:"What platforms are supported?",a:"We support MetaTrader 5, cTrader, and Match-Trader. You'll receive credentials within 24 hours of purchase."},
+  {q:"How are payouts processed?",a:"Payouts go out bi-weekly via bank wire (1-3 business days) or USDT crypto (within 1 hour). 80% to you, every time."},
+  {q:"Can I use EAs or news trade?",a:"Yes. EAs are allowed as long as they're not exploitative (no HFT, latency arb, or account-farming). News trading is fully permitted."},
+  {q:"What happens if I breach a rule?",a:"Your account is automatically disabled. You'll receive a full breakdown and can purchase a new challenge at any time."},
+];
+
+const REV_MONTHS=[
+  {m:"Nov",v:18400},{m:"Dec",v:22100},{m:"Jan",v:19800},{m:"Feb",v:31200},{m:"Mar",v:28700},{m:"Apr",v:34100},
+];
+
+/* ═══════════════════════════════════════════════════
+   STATE
+═══════════════════════════════════════════════════ */
+let currentRole='trader'; // trader | admin | ops
+let currentPage='overview';
+let loginEmail='trader@email.com';
+let newChallengeData=null;
+let siteChType=0,siteSzIdx=3;
+let pickedChType=0,pickedSzIdx=3;
+
+/* ═══════════════════════════════════════════════════
+   LOGIN
+═══════════════════════════════════════════════════ */
+function setLoginRole(r,el){
+  currentRole=r;
+  document.querySelectorAll('.login-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function checkLogin(){
+  // button always enabled — no-op
+}
+
+function fillCreds(role, email, pass){
+  const tabs=document.querySelectorAll('.login-tab');
+  const roleMap={trader:0,admin:1,ops:2};
+  tabs.forEach(t=>t.classList.remove('active'));
+  tabs[roleMap[role]].classList.add('active');
+  currentRole=role;
+  document.getElementById('l-email').value=email;
+  document.getElementById('l-pass').value=pass;
+  doLogin();
+}
+
+function showLogin(){
+  hideAll();
+  document.getElementById('page-login').style.cssText='display:flex !important;align-items:center;justify-content:center;min-height:100vh;background:#111;position:relative;overflow:hidden';
+}
+
+function doLogout(){
+  hideAll();
+  // Reset state
+  currentRole='trader';
+  loginEmail='trader@email.com';
+  // Clear login form
+  const em=document.getElementById('l-email');
+  const pw=document.getElementById('l-pass');
+  if(em)em.value='';
+  if(pw)pw.value='';
+  // Reset login tab to trader
+  document.querySelectorAll('.login-tab').forEach((t,i)=>{t.classList.toggle('active',i===0);});
+  showLogin();
+}
+
+function showWebsite(){
+  hideAll();
+  document.getElementById('page-website').style.cssText='display:block !important';
+  renderSitePricing();
+  renderFAQ();
+}
+
+function doLogin(){
+  const emailVal = document.getElementById('l-email').value.trim();
+  const passVal = document.getElementById('l-pass').value.trim();
+  if(!emailVal){
+    const emailInput = document.getElementById('l-email');
+    emailInput.style.borderColor='rgba(220,38,38,0.6)';
+    emailInput.placeholder='Please enter your email';
+    setTimeout(()=>emailInput.style.borderColor='',2000);
+    return;
+  }
+  loginEmail = emailVal;
+  switchToApp(currentRole);
+}
+
+function hideAll(){
+  document.getElementById('page-login').style.cssText='display:none !important';
+  document.getElementById('page-website').style.cssText='display:none !important';
+  document.getElementById('app-shell').style.cssText='display:none !important';
+}
+
+function switchToApp(role){
+  currentRole=role;
+  hideAll();
+  const shell=document.getElementById('app-shell');
+  shell.style.cssText='display:flex !important;flex-direction:column;width:100%;margin:0;padding:0;min-height:100vh';
+
+  const adminTab=document.getElementById('tab-admin');
+  const opsTab=document.getElementById('tab-ops');
+  const dashTab=document.getElementById('tab-dashboard');
+
+  if(role==='admin'){adminTab.style.display='';opsTab.style.display='';dashTab.style.display='';}
+  else if(role==='ops'){opsTab.style.display='';adminTab.style.display='';dashTab.style.display='';}
+  else{adminTab.style.display='none';opsTab.style.display='none';dashTab.style.display='';}
+
+  if(role==='admin'){
+    document.getElementById('topnav-name').textContent='Admin';
+    document.getElementById('topnav-av').textContent='AD';
+  } else if(role==='ops'){
+    document.getElementById('topnav-name').textContent='Ops Team';
+    document.getElementById('topnav-av').textContent='OP';
+  } else {
+    const initials=loginEmail.split('@')[0].slice(0,2).toUpperCase();
+    document.getElementById('topnav-name').textContent=loginEmail.split('@')[0];
+    document.getElementById('topnav-av').textContent=initials;
+  }
+
+  setRoute(role==='trader'?'dashboard':role);
+}
+
+function goHome(){
+  showWebsite();
+}
+
+/* ═══════════════════════════════════════════════════
+   ROUTING
+═══════════════════════════════════════════════════ */
+function setRoute(r){
+  document.querySelectorAll('.route-tab').forEach(t=>t.classList.remove('active'));
+  const t=document.getElementById('tab-'+r);
+  if(t)t.classList.add('active');
+
+  if(r==='dashboard'){
+    currentPage='overview';
+    renderSidebar('dashboard');
+    renderDashPage('overview');
+  } else if(r==='admin'){
+    currentPage='admin-overview';
+    renderSidebar('admin');
+    renderAdminPage('admin-overview');
+  } else if(r==='ops'){
+    currentPage='ops-overview';
+    renderSidebar('ops');
+    renderOpsPage('ops-overview');
+  }
+}
+
+/* ═══════════════════════════════════════════════════
+   SIDEBAR
+═══════════════════════════════════════════════════ */
+const DASH_NAV=[
+  {id:'overview',label:'Dashboard',icon:'⊞'},
+  {id:'challenges',label:'My Challenges',icon:'◎',group:'TRADING'},
+  {id:'accounts',label:'Accounts',icon:'$'},
+  {id:'trading',label:'Trading Stats',icon:'↗'},
+  {id:'payouts',label:'Withdrawals',icon:'↓',group:'FINANCE'},
+  {id:'billing',label:'Billing',icon:'□'},
+  {id:'affiliate',label:'Affiliate',icon:'✦',group:'ACCOUNT'},
+  {id:'support',label:'Support',icon:'?'},
+  {id:'profile',label:'Profile',icon:'◎'},
+];
+
+const ADMIN_NAV=[
+  {id:'admin-overview',label:'Overview',icon:'⊞'},
+  {id:'admin-traders',label:'Traders',icon:'◎',group:'MANAGEMENT'},
+  {id:'admin-accounts',label:'Accounts',icon:'$'},
+  {id:'admin-payouts',label:'Payout Queue',icon:'↓'},
+  {id:'admin-risk',label:'Risk Monitor',icon:'⚡',group:'RISK'},
+  {id:'admin-tickets',label:'Support Tickets',icon:'?'},
+  {id:'admin-finance',label:'Finance',icon:'↗',group:'FINANCE'},
+  {id:'admin-coupons',label:'Coupons',icon:'✦'},
+  {id:'admin-activity',label:'Activity Log',icon:'≡'},
+];
+
+const OPS_NAV=[
+  {id:'ops-overview',label:'Overview',icon:'⊞'},
+  {id:'ops-lifecycle',label:'Trader Lifecycle',icon:'◎',group:'OPERATIONS'},
+  {id:'ops-violations',label:'Rule Violations',icon:'⚑',badge:6},
+  {id:'ops-payouts',label:'Payout Engine',icon:'$'},
+  {id:'ops-trades',label:'Trades Monitor',icon:'↗↙',badge:4},
+  {id:'ops-risk',label:'Risk Detection',icon:'⊘',badge:3,group:'COMPLIANCE'},
+  {id:'ops-logins',label:'Login History',icon:'⊕'},
+  {id:'ops-strategies',label:'Strategy Reviews',icon:'📋',badge:3},
+  {id:'ops-webhook',label:'Automation',icon:'⚡'},
+  {id:'ops-audit',label:'Audit Log',icon:'≡',group:'ANALYTICS'},
+  {id:'ops-revenue',label:'Revenue Analytics',icon:'↗'},
+];
+
+function renderSidebar(mode){
+  const sidebar=document.getElementById('sidebar');
+  const navItems=mode==='dashboard'?DASH_NAV:mode==='admin'?ADMIN_NAV:OPS_NAV;
+  const sideLabel=mode==='dashboard'?'TRADER PORTAL':mode==='admin'?'ADMIN BACK-OFFICE':'OPS & COMPLIANCE';
+
+  let html=`<div class="sidebar-logo">${sideLabel}</div>`;
+
+  navItems.forEach(n=>{
+    if(n.group) html+=`<div class="snav-group">${n.group}</div>`;
+    const badge=n.badge?`<span class="snav-badge">${n.badge}</span>`:'';
+    html+=`<div class="snav-item ${currentPage===n.id?'active':''}" onclick="navTo('${n.id}','${mode}')"><span class="snav-icon">${n.icon}</span><span class="snav-label">${n.label}</span>${badge}</div>`;
+  });
+
+  const userInfo=mode==='dashboard'?
+    `<div class="sidebar-user">${loginEmail.split('@')[0]}</div><div class="sidebar-email">${loginEmail}</div>`:
+    mode==='admin'?`<div class="sidebar-user">Admin</div><div class="sidebar-email">snyman4d@gmail.com</div>`:
+    `<div class="sidebar-user">Ops Team</div><div class="sidebar-email">ops@forexopspro.com</div>`;
+
+  html+=`<div class="sidebar-bottom">${userInfo}</div>`;
+  sidebar.innerHTML=html;
+}
+
+function navTo(id,mode){
+  currentPage=id;
+  document.querySelectorAll('.snav-item').forEach(el=>el.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  if(mode==='dashboard') renderDashPage(id);
+  else if(mode==='admin') renderAdminPage(id);
+  else renderOpsPage(id);
+}
+
+/* ═══════════════════════════════════════════════════
+   HELPERS
+═══════════════════════════════════════════════════ */
+const $f=(n,d=2)=>typeof n==='number'?n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):n;
+const $m=(n)=>typeof n==='number'?(n>=1000000?`$${(n/1e6).toFixed(2)}M`:n>=1000?`$${(n/1000).toFixed(1)}k`:`$${n.toLocaleString()}`):n;
+const tagFor=(v)=>{
+  if(typeof v==='string'){
+    const lv=v.toLowerCase();
+    if(['active','funded','approved','verified','passed','eligible'].some(x=>lv.includes(x))) return 'g';
+    if(['failed','disabled','rejected','critical','blocked'].some(x=>lv.includes(x))) return 'r';
+    if(['pending','review','elevated','flagged'].some(x=>lv.includes(x))) return 'y';
+    if(['phase 1','phase 2'].some(x=>lv.includes(x))) return 'b';
+  }
+  return 'gray';
+};
+const riskTag=(r)=>({Low:'g',Elevated:'y',High:'o',Critical:'r'}[r]||'gray');
+const stageTag=(s)=>({active:'g',passed:'g',funded:'g',failed:'r',flagged:'r',disabled:'r',signup:'b',lead:'gray',suspended:'r',review:'y'}[s]||'gray');
+const pnlColor=(v)=>v>0?'text-g':v<0?'text-r':'';
+const barChart=(data)=>{
+  const max=Math.max(...data.map(d=>d.v));
+  return `<div class="bar-chart">${data.map((d,i)=>`
+    <div class="bar-col">
+      <div class="bar-seg" style="height:${(d.v/max)*72}px;background:${i>=3?'#111':'#ddd'}"></div>
+      <div class="bar-lbl">${d.m}</div>
+    </div>`).join('')}</div>`;
+};
+
+function progBar(label,val,max,color='var(--y)'){
+  const pct=Math.min(100,(val/max)*100);
+  return `<div class="prog-wrap">
+    <div class="prog-top"><span>${label}</span><span>${val.toFixed(2)}% / ${max}% max</span></div>
+    <div class="prog-bar"><div class="prog-fill" style="width:${pct}%;background:${color}"></div></div>
+  </div>`;
+}
+
+/* ═══════════════════════════════════════════════════
+   DASHBOARD PAGES
+═══════════════════════════════════════════════════ */
+function renderDashPage(id){
+  const mc=document.getElementById('main-content');
+  const pages={
+    overview:dashOverview,challenges:dashChallenges,accounts:dashAccounts,
+    trading:dashTrading,payouts:dashPayouts,billing:dashBilling,
+    affiliate:dashAffiliate,support:dashSupport,profile:dashProfile,
+  };
+  mc.innerHTML=(pages[id]||dashOverview)();
+  renderSidebar('dashboard');
+}
+
+function dashOverview(){
+  const active=TRADER_ACCOUNTS.filter(a=>a.status==='Active').length;
+  const totalEq=TRADER_ACCOUNTS.reduce((s,a)=>s+a.equity,0);
+  const totalPnl=TRADER_ACCOUNTS.reduce((s,a)=>s+a.pnl,0);
+  const newBanner=TRADER_ACCOUNTS.find(a=>a._new)?`
+    <div class="alert alert-g" style="margin-bottom:20px">
+      <span>🎉</span>
+      <div><strong>New challenge activated!</strong> Your account has been provisioned. Trading credentials below.</div>
+      <button onclick="this.parentElement.remove()" style="background:none;border:none;color:var(--g);cursor:pointer;margin-left:auto">✕</button>
+    </div>`:'';
+
+  return `
+    <div class="page-header"><div><div class="page-title">Dashboard</div><div class="page-sub">Welcome back, ${loginEmail.split('@')[0]}</div></div>
+      <button class="btn btn-y" onclick="navTo('challenges','dashboard')">+ New Challenge</button>
+    </div>
+    ${newBanner}
+    <div class="stats-grid stats-4">
+      <div class="stat-card y"><div class="stat-label">Active Challenges</div><div class="stat-value y">${active}</div></div>
+      <div class="stat-card g"><div class="stat-label">Total Funded Capital</div><div class="stat-value g">$${$f(totalEq)}</div></div>
+      <div class="stat-card ${totalPnl>=0?'g':'r'}"><div class="stat-label">Total Profit</div><div class="stat-value ${totalPnl>=0?'g':'r'}">${totalPnl>=0?'+':''}$${$f(Math.abs(totalPnl))}</div></div>
+      <div class="stat-card b"><div class="stat-label">Days Traded</div><div class="stat-value b">27</div></div>
+    </div>
+    <div class="stats-grid stats-4" style="margin-bottom:20px">
+      <div class="stat-card g"><div class="stat-label">Win Rate</div><div class="stat-value g">64.6%</div><div class="stat-sub">62 of 96 trades</div></div>
+      <div class="stat-card y"><div class="stat-label">Profit Factor</div><div class="stat-value y">3.10</div><div class="stat-sub">Avg Win / Avg Loss ratio</div></div>
+      <div class="stat-card b"><div class="stat-label">Sharpe Ratio</div><div class="stat-value b">4.57</div><div class="stat-sub">Risk-adjusted return</div></div>
+      <div class="stat-card g"><div class="stat-label">Avg Trade</div><div class="stat-value g">$312</div><div class="stat-sub">Net per closed trade</div></div>
+    </div>
+    <div class="tcard">
+      <div class="tcard-head"><div><div class="tcard-title">My Challenges</div></div>
+        <button class="btn btn-y btn-sm" onclick="navTo('challenges','dashboard')">+ New</button>
+      </div>
+      <table><thead><tr><th>Challenge ID</th><th>Type</th><th>Size</th><th>Phase</th><th>Equity</th><th>P&L</th><th>Days</th><th>Status</th><th></th></tr></thead>
+      <tbody>${TRADER_ACCOUNTS.map(a=>`
+        <tr><td class="mono text-y fw7">${a.id}</td><td>${a.type}</td><td class="fw6">${a.size}</td>
+        <td><span class="tag ${a.phase==='Funded'?'g':a.phase==='Phase 1'?'b':'y'}">${a.phase}</span></td>
+        <td class="mono fw6">$${$f(a.equity)}</td>
+        <td class="mono ${pnlColor(a.pnl)} fw7">${a.pnl>=0?'+':''}$${$f(Math.abs(a.pnl))}</td>
+        <td>${a.days}/${a.minDays}</td>
+        <td><span class="pip ${a.status==='Active'?'g':'r'}"></span></td>
+        <td><span style="font-size:12px;color:#b45309;cursor:pointer;font-weight:700" onclick="navTo('accounts','dashboard')">View →</span></td>
+        </tr>`).join('')}</tbody></table>
+    </div>
+    <div class="tcard">
+      <div class="tcard-head"><div class="tcard-title">Recent Trades</div></div>
+      <table><thead><tr><th>Symbol</th><th>Direction</th><th>Lots</th><th>Open</th><th>Close</th><th>P&L</th><th>Account</th><th>Date</th></tr></thead>
+      <tbody>${TRADE_HISTORY.slice(0,5).map(t=>`
+        <tr><td class="fw6">${t.symbol}</td>
+        <td><span class="tag ${t.dir==='Buy'?'g':'r'}">${t.dir}</span></td>
+        <td class="mono">${t.lots.toFixed(2)}</td>
+        <td class="mono">${$f(t.open,5)}</td><td class="mono">${$f(t.close,5)}</td>
+        <td class="mono ${pnlColor(t.pnl)} fw7">${t.pnl>=0?'+':''}$${$f(Math.abs(t.pnl))}</td>
+        <td class="mono" style="color:var(--f)">${t.account}</td>
+        <td style="color:var(--f)">${t.date}</td></tr>`).join('')}</tbody></table>
+    </div>`;
+}
+
+function dashChallenges(){
+  const sizes=["$5,000","$10,000","$25,000","$50,000","$100,000","$200,000"];
+  const prices=[[39,79,149,299,549,999],[29,59,119,229,449,799]];
+  return `
+    <div class="page-header"><div class="page-title">Choose Challenge</div></div>
+    <div class="tcard" style="margin-bottom:20px">
+      <div class="tcard-head"><div class="tcard-title">Start New Challenge</div></div>
+      <div style="padding:20px">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px">
+          ${CHALLENGES.map((ch,i)=>`
+          <div onclick="pickedChType=${i};updateSelDisplay();this.parentElement.querySelectorAll('.ch-pick').forEach(el=>el.style.borderColor='var(--border)');this.style.borderColor='#111'" class="ch-pick" style="border:1.5px solid ${i===0?'#111':'var(--border)'};border-radius:10px;padding:18px;cursor:pointer;transition:all 0.15s">
+            <div style="font-size:15px;font-weight:700;margin-bottom:5px;color:#111">${ch.name}</div>
+            <div style="font-size:12px;color:var(--f);margin-bottom:14px">${i===0?'8% target, 4% max drawdown':'8%/5% targets, 10% max drawdown'}</div>
+            ${Object.entries(ch.rules).slice(0,5).map(([k,v])=>`<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--f)">${k}</span><span style="font-weight:600">${v}</span></div>`).join('')}
+          </div>`).join('')}
+        </div>
+        <div style="margin-bottom:8px;font-size:12px;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:0.06em">Account Size</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px">
+          ${sizes.map((s,i)=>`<button onclick="pickedSzIdx=${i};this.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('sz-tab','active'));this.className='sz-tab active';updateSelDisplay()" class="sz-tab ${i===3?'active':''}" style="padding:9px 18px;border:1px solid ${i===3?'rgba(255,215,0,0.4)':'var(--border)'};border-radius:8px;font-size:13px;font-weight:600;background:${i===3?'rgba(255,215,0,0.08)':'#fff'};color:${i===3?'#b45309':'#888'};cursor:pointer;font-family:'Syne',sans-serif">${s}</button>`).join('')}
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;background:#f9f9f9;border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin-bottom:16px">
+          <div><div style="font-size:11px;color:var(--f)">Selected</div><div id="sel-ch-name" style="font-size:18px;font-weight:800;color:#111">1-Step Flex · $50,000</div></div>
+          <div id="sel-price" style="font-size:32px;font-weight:800;color:#111">$299</div>
+        </div>
+        <button class="btn btn-y" onclick="startNewChallenge()">Purchase This Challenge →</button>
+      </div>
+    </div>
+    <div class="tcard">
+      <div class="tcard-head"><div class="tcard-title">Active Challenges (${TRADER_ACCOUNTS.length})</div></div>
+      <table><thead><tr><th>ID</th><th>Type</th><th>Size</th><th>Phase</th><th>Equity</th><th>P&L</th><th>Progress</th><th>Days</th></tr></thead>
+      <tbody>${TRADER_ACCOUNTS.map(a=>`
+        <tr><td class="mono text-y fw7">${a.id}</td><td>${a.type}</td><td class="fw6">${a.size}</td>
+        <td><span class="tag ${a.phase==='Funded'?'g':'b'}">${a.phase}</span></td>
+        <td class="mono fw6">$${$f(a.equity)}</td>
+        <td class="mono ${pnlColor(a.pnl)}">${a.pnl>=0?'+':''}$${$f(Math.abs(a.pnl))}</td>
+        <td style="width:120px"><div style="height:5px;background:#f0f0f0;border-radius:3px"><div style="height:100%;width:${Math.min(100,(a.pnl/parseInt(a.size.replace(/[$,]/g,''))*100/a.target)*100)}%;background:var(--g);border-radius:3px"></div></div></td>
+        <td>${a.days}/${a.minDays}</td></tr>`).join('')}</tbody></table>
+    </div>`;
+}
+
+function updateSelDisplay(){
+  const ch=CHALLENGES[pickedChType];const sel=ch.sizes[pickedSzIdx];
+  const nm=document.getElementById('sel-ch-name');const pr=document.getElementById('sel-price');
+  if(nm)nm.textContent=`${ch.name} · ${sel.s}`;if(pr)pr.textContent=`$${sel.p}`;
+}
+
+function startNewChallenge(){openCheckout(pickedChType,pickedSzIdx);}
+
+function dashAccounts(){
+  return `
+    <div class="page-header"><div class="page-title">My Accounts</div></div>
+    <div class="stats-grid stats-4">
+      <div class="stat-card y"><div class="stat-label">Total Accounts</div><div class="stat-value y">${TRADER_ACCOUNTS.length}</div></div>
+      <div class="stat-card g"><div class="stat-label">Total Equity</div><div class="stat-value g">$${$f(TRADER_ACCOUNTS.reduce((s,a)=>s+a.equity,0))}</div></div>
+      <div class="stat-card g"><div class="stat-label">Total P&L</div><div class="stat-value g">+$${$f(TRADER_ACCOUNTS.reduce((s,a)=>s+a.pnl,0))}</div></div>
+      <div class="stat-card b"><div class="stat-label">Open Positions</div><div class="stat-value b">3</div></div>
+    </div>
+    ${TRADER_ACCOUNTS.map(a=>`
+    <div class="challenge-card ${a.phase==='Funded'?'funded':a.phase.includes('Phase')?'active-ch':''}">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px">
+        <div>
+          <div style="font-size:11px;color:var(--f);font-family:var(--mono);margin-bottom:3px">${a.id}</div>
+          <div style="font-size:18px;font-weight:800;color:#111">${a.size}</div>
+          <div style="font-size:12px;color:var(--f);margin-top:3px">${a.type}</div>
+        </div>
+        <div style="text-align:right">
+          <span class="tag ${a.phase==='Funded'?'g':'b'}" style="margin-bottom:6px;display:inline-block">${a.phase}</span>
+          <div style="font-size:22px;font-weight:800;color:${a.pnl>=0?'var(--g)':'var(--r)'}">${a.pnl>=0?'+':''}$${$f(Math.abs(a.pnl))}</div>
+          <div style="font-size:11px;color:var(--f)">Total P&L</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px">
+        ${[['Balance',`$${$f(a.balance)}`],['Equity',`$${$f(a.equity)}`],['Daily P&L',`${a.dailyPnl>=0?'+':''}$${$f(Math.abs(a.dailyPnl))}`],['Drawdown',`${a.dd}%`]].map(([k,v])=>`
+        <div style="background:#f9f9f9;border:1px solid var(--border);border-radius:8px;padding:10px">
+          <div style="font-size:9px;color:var(--f);text-transform:uppercase;letter-spacing:0.06em;font-weight:700;margin-bottom:4px">${k}</div>
+          <div style="font-size:14px;font-weight:700;color:#111">${v}</div>
+        </div>`).join('')}
+      </div>
+      ${progBar(`Profit Target (${a.target}%)`,((a.pnl/parseInt(a.size.replace(/[$,]/g,'')))*100),a.target,'var(--g)')}
+      ${progBar(`Drawdown`,a.dd,a.maxDD,'#f59e0b')}
+      <div style="display:flex;justify-content:space-between;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">
+        <div style="font-size:12px;color:var(--f)">Platform: <strong style="color:#111">${a.platform}</strong> · Server: <strong style="color:#111">${a.server}</strong></div>
+        <div style="font-size:12px;color:var(--f)">Login: <strong class="mono">${a.mt5}</strong> · Pass: <strong class="mono">${a.pass}</strong></div>
+        <div style="font-size:12px;color:var(--f)">Days: <strong style="color:#111">${a.days} / ${a.minDays} min</strong></div>
+      </div>
+    </div>`).join('')}`;
+}
+
+function dashTrading(){
+  return `
+    <div class="page-header"><div class="page-title">Trading Stats</div></div>
+    <div class="stats-grid stats-4">
+      <div class="stat-card g"><div class="stat-label">Total Trades</div><div class="stat-value g">96</div></div>
+      <div class="stat-card y"><div class="stat-label">Win Rate</div><div class="stat-value y">64.6%</div></div>
+      <div class="stat-card g"><div class="stat-label">Profit Factor</div><div class="stat-value g">3.10</div></div>
+      <div class="stat-card b"><div class="stat-label">Sharpe Ratio</div><div class="stat-value b">4.57</div></div>
+    </div>
+    <div class="stats-grid stats-4">
+      <div class="stat-card g"><div class="stat-label">Avg Win</div><div class="stat-value" style="font-size:22px;color:var(--g)">$482</div></div>
+      <div class="stat-card r"><div class="stat-label">Avg Loss</div><div class="stat-value" style="font-size:22px;color:var(--r)">-$215</div></div>
+      <div class="stat-card y"><div class="stat-label">Best Trade</div><div class="stat-value y" style="font-size:22px">$1,892</div></div>
+      <div class="stat-card r"><div class="stat-label">Worst Trade</div><div class="stat-value r" style="font-size:22px">-$824</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px">
+      <div class="tcard">
+        <div class="tcard-head"><div class="tcard-title">Performance by Symbol</div></div>
+        <table><thead><tr><th>Symbol</th><th>Trades</th><th>Win Rate</th><th>Net P&L</th></tr></thead>
+        <tbody>
+          <tr><td class="fw6">EURUSD</td><td>28</td><td class="text-g">68%</td><td class="mono text-g">+$4,122</td></tr>
+          <tr><td class="fw6">XAUUSD</td><td>24</td><td class="text-g">62%</td><td class="mono text-g">+$2,328</td></tr>
+          <tr><td class="fw6">NASDAQ</td><td>18</td><td class="text-g">72%</td><td class="mono text-g">+$5,893</td></tr>
+          <tr><td class="fw6">GBPUSD</td><td>14</td><td class="text-y" style="color:#b45309">57%</td><td class="mono text-g">+$1,044</td></tr>
+          <tr><td class="fw6">US30</td><td>12</td><td class="text-g">67%</td><td class="mono text-r">-$381</td></tr>
+        </tbody></table>
+      </div>
+      <div class="tcard">
+        <div class="tcard-head"><div class="tcard-title">Monthly Performance</div></div>
+        <div style="padding:16px">
+          ${barChart([{m:'Nov',v:1200},{m:'Dec',v:2100},{m:'Jan',v:1840},{m:'Feb',v:3120},{m:'Mar',v:2870},{m:'Apr',v:4847}])}
+        </div>
+      </div>
+    </div>
+    <div class="tcard">
+      <div class="tcard-head"><div class="tcard-title">Full Trade History</div></div>
+      <table><thead><tr><th>Symbol</th><th>Direction</th><th>Lots</th><th>Open</th><th>Close</th><th>P&L</th><th>Account</th><th>Date</th></tr></thead>
+      <tbody>${TRADE_HISTORY.map(t=>`
+        <tr><td class="fw6">${t.symbol}</td><td><span class="tag ${t.dir==='Buy'?'g':'r'}">${t.dir}</span></td>
+        <td class="mono">${t.lots.toFixed(2)}</td><td class="mono">${$f(t.open,5)}</td><td class="mono">${$f(t.close,5)}</td>
+        <td class="mono ${pnlColor(t.pnl)} fw7">${t.pnl>=0?'+':''}$${$f(Math.abs(t.pnl))}</td>
+        <td class="mono" style="color:var(--f)">${t.account}</td><td style="color:var(--f)">${t.date}</td></tr>`).join('')}</tbody></table>
+    </div>`;
+}
+
+function dashPayouts(){
+  return `
+    <div class="page-header"><div class="page-title">Withdrawals</div></div>
+    <div class="stats-grid stats-4">
+      <div class="stat-card g"><div class="stat-label">Total Withdrawn</div><div class="stat-value g">$5,000</div></div>
+      <div class="stat-card y"><div class="stat-label">Available Now</div><div class="stat-value y">$3,878</div></div>
+      <div class="stat-card b"><div class="stat-label">Next Payout Date</div><div class="stat-value b" style="font-size:18px">Apr 28</div></div>
+      <div class="stat-card g"><div class="stat-label">Profit Split</div><div class="stat-value g">80%</div></div>
+    </div>
+    <div class="tcard" style="margin-bottom:20px">
+      <div class="tcard-head"><div class="tcard-title">Request Withdrawal</div></div>
+      <div style="padding:20px;max-width:500px">
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Account</label>
+            <select class="form-input"><option>VTX-850042 (Funded $50K)</option></select></div>
+          <div class="form-group"><label class="form-label">Method</label>
+            <select class="form-input"><option>Bank Wire</option><option>Crypto (USDT)</option></select></div>
+        </div>
+        <div class="form-group"><label class="form-label">Amount (min. $100)</label>
+          <input class="form-input" type="number" placeholder="Enter withdrawal amount"/></div>
+        <button class="btn btn-y">Request Payout</button>
+      </div>
+    </div>
+    <div class="tcard">
+      <div class="tcard-head"><div class="tcard-title">Payout History</div></div>
+      <table><thead><tr><th>ID</th><th>Amount</th><th>Method</th><th>Account</th><th>Status</th><th>Date</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">#PO-1201</td><td class="mono text-g">$3,200</td><td>Bank Wire</td><td class="mono">VTX-850042</td><td><span class="tag g">Completed</span></td><td>Mar 28</td></tr>
+        <tr><td class="mono">#PO-1198</td><td class="mono text-g">$1,800</td><td>Crypto (USDT)</td><td class="mono">VTX-850042</td><td><span class="tag g">Completed</span></td><td>Mar 14</td></tr>
+        <tr><td class="mono">#PO-1195</td><td class="mono text-y" style="color:#b45309">$2,400</td><td>Bank Wire</td><td class="mono">VTX-850042</td><td><span class="tag y">Processing</span></td><td>Apr 5</td></tr>
+      </tbody></table>
+    </div>`;
+}
+
+function dashBilling(){
+  const newInvoices=TRADER_ACCOUNTS.filter(a=>a._new).map(a=>{
+    const ch=CHALLENGES.find(c=>c.name===a.type);
+    const p=ch?.sizes[pickedSzIdx]?.p||299;
+    return `<tr><td class="mono text-y fw7">#INV-NEW</td><td>${a.type} ${a.size}</td><td class="mono text-g">$${p}</td><td>Credit Card</td><td><span class="tag g">Paid</span></td><td>Today</td></tr>`;
+  }).join('');
+  return `
+    <div class="page-header"><div class="page-title">Billing</div></div>
+    <div class="tcard">
+      <div class="tcard-head"><div class="tcard-title">Purchase History</div></div>
+      <table><thead><tr><th>Invoice</th><th>Description</th><th>Amount</th><th>Method</th><th>Status</th><th>Date</th></tr></thead>
+      <tbody>
+        ${newInvoices}
+        <tr><td class="mono">#INV-4201</td><td>1-Step Flex $50K Challenge</td><td class="mono text-g">$299</td><td>Credit Card</td><td><span class="tag g">Paid</span></td><td>Jan 14, 2026</td></tr>
+        <tr><td class="mono">#INV-4198</td><td>2-Step Classic $25K</td><td class="mono text-g">$149</td><td>Crypto</td><td><span class="tag g">Paid</span></td><td>Feb 19, 2026</td></tr>
+      </tbody></table>
+    </div>`;
+}
+
+function dashAffiliate(){
+  return `
+    <div class="page-header"><div class="page-title">Affiliate Program</div></div>
+    <div class="stats-grid stats-4">
+      <div class="stat-card y"><div class="stat-label">Your Code</div><div class="stat-value y" style="font-size:18px;font-family:var(--mono)">FXMAV2026</div></div>
+      <div class="stat-card g"><div class="stat-label">Total Earned</div><div class="stat-value g">$2,840</div></div>
+      <div class="stat-card b"><div class="stat-label">Commission Rate</div><div class="stat-value b">15%</div></div>
+      <div class="stat-card y"><div class="stat-label">Referrals</div><div class="stat-value y">87</div></div>
+    </div>
+    <div class="tcard">
+      <div class="tcard-head"><div class="tcard-title">Your Referral Link</div></div>
+      <div style="padding:16px;display:flex;gap:10px">
+        <div class="form-input" style="flex:1;color:var(--f);font-size:12px;font-family:var(--mono)">forexopspro.com/?ref=FXMAV2026</div>
+        <button class="btn btn-y" onclick="this.textContent='Copied!';setTimeout(()=>this.textContent='Copy',2000)">Copy</button>
+      </div>
+    </div>`;
+}
+
+function dashSupport(){
+  return `
+    <div class="page-header"><div class="page-title">Support</div></div>
+    <div class="tcard" style="margin-bottom:20px">
+      <div class="tcard-head"><div class="tcard-title">Submit a Ticket</div><span class="tag g">Response &lt;2hrs</span></div>
+      <div style="padding:20px;max-width:520px">
+        <div class="form-group"><label class="form-label">Category</label>
+          <select class="form-input"><option>Account Issue</option><option>Payout</option><option>Technical</option><option>Other</option></select></div>
+        <div class="form-group"><label class="form-label">Subject</label><input class="form-input" placeholder="Brief description"/></div>
+        <div class="form-group"><label class="form-label">Message</label><textarea class="form-input" rows="4" placeholder="Describe your issue..."></textarea></div>
+        <button class="btn btn-y">Submit Ticket</button>
+      </div>
+    </div>
+    <div class="tcard">
+      <div class="tcard-head"><div class="tcard-title">My Tickets</div></div>
+      <div style="padding:40px;text-align:center;color:var(--f)">
+        <div style="font-size:32px;margin-bottom:12px">📨</div>
+        <p style="font-size:14px">No tickets yet. We typically respond within 2 hours.</p>
+      </div>
+    </div>`;
+}
+
+function dashProfile(){
+  return `
+    <div class="page-header"><div class="page-title">Profile</div></div>
+    <div class="tcard" style="max-width:600px">
+      <div class="tcard-head"><div class="tcard-title">Personal Information</div><button class="btn btn-outline btn-sm">Edit</button></div>
+      <div style="padding:20px">
+        ${[['Full Name','FX_Maverick'],['Email',loginEmail],['Phone','+27 82 555 0100'],['Country','South Africa'],['Member Since','November 2025'],['KYC Status','Verified ✓'],['2FA','Enabled ✓'],['Profit Split','80%']].map(([k,v])=>`
+        <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f5f5f5;font-size:13px">
+          <span style="color:var(--f)">${k}</span><span class="fw6">${v}</span>
+        </div>`).join('')}
+      </div>
+    </div>`;
+}
+
+/* ═══════════════════════════════════════════════════
+   ADMIN PAGES
+═══════════════════════════════════════════════════ */
+function renderAdminPage(id){
+  const mc=document.getElementById('main-content');
+  const pages={
+    'admin-overview':adminOverview,'admin-traders':adminTraders,'admin-accounts':adminAccountsPage,
+    'admin-payouts':adminPayoutsPage,'admin-risk':adminRisk,'admin-tickets':adminTickets,
+    'admin-finance':adminFinance,'admin-coupons':adminCoupons,'admin-activity':adminActivity,
+  };
+  mc.innerHTML=(pages[id]||adminOverview)();
+  renderSidebar('admin');
+}
+
+function adminOverview(){
+  const totalUsers=11874+TRADER_ACCOUNTS.filter(a=>a._new).length;
+  return `
+    <div class="page-header"><div class="page-title">Admin Overview</div><span class="tag g" style="padding:5px 12px">● Live</span></div>
+    <div class="stats-grid stats-4">
+      <div class="stat-card y"><div class="stat-label">Total Users</div><div class="stat-value y">${totalUsers.toLocaleString()}</div><div class="stat-sub">Registered accounts</div></div>
+      <div class="stat-card g"><div class="stat-label">Active Accounts</div><div class="stat-value g">${13+TRADER_ACCOUNTS.filter(a=>a._new).length}</div><div class="stat-sub">Currently trading</div></div>
+      <div class="stat-card b"><div class="stat-label">Funded Accounts</div><div class="stat-value b">1</div><div class="stat-sub">Phase → Funded</div></div>
+      <div class="stat-card r"><div class="stat-label">Pending Payouts</div><div class="stat-value r">3</div><div class="stat-sub">Awaiting approval</div></div>
+    </div>
+    <div class="stats-grid stats-4">
+      <div class="stat-card g"><div class="stat-label">Total AUM</div><div class="stat-value g">$1.2M</div><div class="stat-sub">Simulated capital deployed</div></div>
+      <div class="stat-card y"><div class="stat-label">Monthly Revenue</div><div class="stat-value y">$34,100</div><div class="stat-trend up">↑ 18.7% vs last month</div></div>
+      <div class="stat-card g"><div class="stat-label">Net Margin</div><div class="stat-value g">72%</div><div class="stat-sub">After payout splits</div></div>
+      <div class="stat-card b"><div class="stat-label">Conv. Rate</div><div class="stat-value b">31%</div><div class="stat-sub">Lead → Funded</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-bottom:20px">
+      <div class="tcard">
+        <div class="tcard-head"><div class="tcard-title">Revenue by Month</div></div>
+        <div style="padding:16px">
+          <div style="font-size:28px;font-weight:800;color:#111;letter-spacing:-0.03em">$34,100</div>
+          <div style="color:var(--g);font-size:13px;font-weight:700;margin-bottom:12px">↑ 18.7% vs October</div>
+          ${barChart(REV_MONTHS)}
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="tcard-head"><div class="tcard-title">Conversion Funnel</div></div>
+        <div style="padding:16px">
+          ${[{label:"Leads",n:142},{label:"Signups",n:87},{label:"Paid",n:61},{label:"Active",n:44}].map((d,i,arr)=>{
+            const pct=(d.n/142)*100;
+            const drop=i>0?Math.round((d.n/arr[i-1].n)*100):null;
+            return `<div style="margin-bottom:12px">
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px">
+                <span style="color:var(--m)">${d.label}</span>
+                <div style="display:flex;gap:8px">
+                  ${drop?`<span style="color:var(--f);font-size:10px">${drop}% conv.</span>`:''}
+                  <span class="fw7">${d.n}</span>
+                </div>
+              </div>
+              <div class="prog-bar"><div class="prog-fill" style="width:${pct}%;background:${i===3?'var(--g)':i===2?'#8b5cf6':i===1?'var(--b)':'#ccc'}"></div></div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+    </div>
+    <div class="tcard">
+      <div class="tcard-head"><div class="tcard-title">Recent Activity</div></div>
+      <div>${RECENT_ACTIVITY.concat(TRADER_ACCOUNTS.filter(a=>a._new).map(a=>({type:'account_provisioned',id:a.id,ts:'Just now',color:'g'}))).map(ev=>`
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid #f5f5f5">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="pip ${ev.color}"></span>
+            <span style="font-size:13px;color:#555">${ev.type}: <strong style="color:#111">${ev.id}</strong></span>
+          </div>
+          <span style="font-size:11px;color:var(--f)">${ev.ts}</span>
+        </div>`).join('')}
+      </div>
+    </div>`;
+}
+
+function adminTraders(){
+  return `
+    <div class="page-header"><div class="page-title">Traders</div>
+      <div style="display:flex;gap:8px"><input class="form-input" placeholder="Search traders..." style="width:220px"/><button class="btn btn-y">Search</button></div>
+    </div>
+    <div class="stats-grid stats-4">
+      <div class="stat-card g"><div class="stat-label">Total</div><div class="stat-value g">${ADMIN_TRADERS.length}</div></div>
+      <div class="stat-card g"><div class="stat-label">Active</div><div class="stat-value g">${ADMIN_TRADERS.filter(t=>t.status==='Active').length}</div></div>
+      <div class="stat-card r"><div class="stat-label">Flagged/Disabled</div><div class="stat-value r">${ADMIN_TRADERS.filter(t=>t.status!=='Active').length}</div></div>
+      <div class="stat-card y"><div class="stat-label">KYC Pending</div><div class="stat-value y">${ADMIN_TRADERS.filter(t=>t.kyc!=='Verified').length}</div></div>
+    </div>
+    <div class="tcard">
+      <div class="tcard-head"><div class="tcard-title">All Traders</div></div>
+      <table><thead><tr><th>Name</th><th>Email</th><th>Country</th><th>Accounts</th><th>Equity</th><th>P&L</th><th>KYC</th><th>Risk</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>${ADMIN_TRADERS.map(t=>`
+        <tr class="${t.risk==='Critical'||t.risk==='High'?'flagged':''}">
+          <td><div style="display:flex;align-items:center;gap:8px">
+            <div style="width:28px;height:28px;border-radius:50%;background:${t.risk==='Low'?'rgba(22,163,74,0.1)':t.risk==='Critical'?'rgba(220,38,38,0.1)':'rgba(245,158,11,0.1)'};display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:${t.risk==='Low'?'var(--g)':t.risk==='Critical'?'var(--r)':'var(--o)'}">${t.avatar}</div>
+            <span class="fw6">${t.name}</span>
+          </div></td>
+          <td style="font-size:11px;color:var(--f)">${t.email}</td><td>${t.country}</td><td>${t.accounts}</td>
+          <td class="mono">$${t.equity.toLocaleString()}</td>
+          <td class="mono ${pnlColor(t.pnl)}">${t.pnl>=0?'+':''}$${Math.abs(t.pnl).toLocaleString()}</td>
+          <td><span class="tag ${t.kyc==='Verified'?'g':t.kyc==='Failed'?'r':'y'}">${t.kyc}</span></td>
+          <td><span class="tag ${riskTag(t.risk)}">${t.risk}</span></td>
+          <td><span class="pip ${t.status==='Active'?'g':t.status==='Flagged'?'y':'r'}"></span></td>
+          <td><button class="btn btn-outline btn-sm">Details</button></td>
+        </tr>`).join('')}</tbody></table>
+    </div>`;
+}
+
+function adminAccountsPage(){
+  return `
+    <div class="page-header"><div class="page-title">Accounts</div></div>
+    <div class="tcard">
+      <div class="tcard-head"><div class="tcard-title">All Accounts</div></div>
+      <table><thead><tr><th>Account ID</th><th>Trader</th><th>Size</th><th>Phase</th><th>Equity</th><th>P&L</th><th>Daily P&L</th><th>Platform</th><th>Risk</th><th>Status</th></tr></thead>
+      <tbody>
+        ${TRADER_ACCOUNTS.filter(a=>a._new).map(a=>`
+        <tr><td class="mono text-y fw7">${a.id}</td><td class="fw6">${loginEmail.split('@')[0]}</td><td>${a.size}</td>
+        <td><span class="tag b">Phase 1</span></td><td class="mono">$${$f(a.equity)}</td>
+        <td class="mono text-g">+$0.00</td><td class="mono">$0.00</td><td>MT5</td>
+        <td><span class="tag g">Low</span></td><td><span class="pip g"></span></td></tr>`).join('')}
+        ${ADMIN_ACCOUNTS.map(a=>`
+        <tr class="${a.risk==='Critical'?'flagged':''}">
+          <td class="mono text-y">${a.id}</td><td>${a.trader}</td><td>${a.size}</td>
+          <td><span class="tag ${a.phase==='Funded'?'g':a.phase.includes('Phase')?'b':'r'}">${a.phase}</span></td>
+          <td class="mono">$${a.equity.toLocaleString()}</td>
+          <td class="mono ${pnlColor(a.pnl)}">${a.pnl>=0?'+':''}$${Math.abs(a.pnl).toLocaleString()}</td>
+          <td class="mono ${pnlColor(a.dailyPnl)}">${a.dailyPnl>=0?'+':''}$${Math.abs(a.dailyPnl)}</td>
+          <td>${a.platform}</td>
+          <td><span class="tag ${riskTag(a.risk)}">${a.risk}</span></td>
+          <td><span class="pip ${a.status==='Active'?'g':a.status==='Flagged'?'y':'r'}"></span></td>
+        </tr>`).join('')}
+      </tbody></table>
+    </div>`;
+}
+
+function adminPayoutsPage(){
+  return `
+    <div class="page-header"><div class="page-title">Payout Queue</div></div>
+    <div class="stats-grid stats-4">
+      <div class="stat-card y"><div class="stat-label">Pending</div><div class="stat-value y">${PAYOUT_QUEUE.filter(p=>p.status==='Pending').length}</div></div>
+      <div class="stat-card g"><div class="stat-label">Approved</div><div class="stat-value g">${PAYOUT_QUEUE.filter(p=>p.status==='Approved').length}</div></div>
+      <div class="stat-card r"><div class="stat-label">Flagged</div><div class="stat-value r">${PAYOUT_QUEUE.filter(p=>p.status==='Flagged').length}</div></div>
+      <div class="stat-card g"><div class="stat-label">Total Value</div><div class="stat-value g">$${PAYOUT_QUEUE.filter(p=>p.status!=='Flagged').reduce((s,p)=>s+p.profit,0).toLocaleString()}</div></div>
+    </div>
+    <div class="tcard">
+      <div class="tcard-head"><div class="tcard-title">Payout Queue</div><span class="tag y">${PAYOUT_QUEUE.filter(p=>p.status==='Pending').length} pending</span></div>
+      <table><thead><tr><th>ID</th><th>Trader</th><th>Account</th><th>Profit</th><th>80% Split</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>${PAYOUT_QUEUE.map(p=>`
+        <tr class="${p.status==='Flagged'?'flagged':''}">
+          <td class="mono">${p.id}</td><td class="fw6">${p.trader}</td><td class="mono">${p.account}</td>
+          <td class="mono text-g">$${p.profit.toLocaleString()}</td>
+          <td class="mono ${p.profit>0?'text-g':''}">${p.profit>0?'$'+(p.profit*0.8).toFixed(0):'—'}</td>
+          <td><span class="tag ${p.status==='Approved'?'g':p.status==='Flagged'?'r':'y'}">${p.status}</span></td>
+          <td style="display:flex;gap:6px">
+            ${p.status==='Pending'?`<button class="btn btn-green btn-sm" onclick="this.textContent='✓ Approved';this.disabled=true">Approve</button><button class="btn btn-danger btn-sm">Reject</button>`:'—'}
+            ${p.status==='Flagged'?`<button class="btn btn-outline btn-sm">Review</button>`:''}
+          </td>
+        </tr>`).join('')}</tbody></table>
+    </div>`;
+}
+
+function adminRisk(){
+  return `
+    <div class="page-header"><div class="page-title">Risk Monitor</div></div>
+    <div class="stats-grid stats-4">
+      <div class="stat-card r"><div class="stat-label">Critical Risks</div><div class="stat-value r">2</div></div>
+      <div class="stat-card y"><div class="stat-label">Violations Today</div><div class="stat-value y">3</div></div>
+      <div class="stat-card b"><div class="stat-label">Flagged Accounts</div><div class="stat-value b">2</div></div>
+      <div class="stat-card g"><div class="stat-label">System Health</div><div class="stat-value g">98%</div></div>
+    </div>
+    <div class="tcard">
+      <div class="tcard-head"><div class="tcard-title">Risk Flags</div><span class="tag r">2 critical</span></div>
+      <table><thead><tr><th>Trader</th><th>Type</th><th>Severity</th><th>Account</th><th>Detail</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr class="flagged"><td class="fw6">Chen Wei Lin</td><td>Martingale</td><td><span class="tag r">Critical</span></td><td class="mono">VTX-850020</td><td style="font-size:11px;color:var(--f)">Progressive lot doubling on GBPUSD</td><td><span class="tag r">Disabled</span></td></tr>
+        <tr class="flagged"><td class="fw6">Viktor Novak</td><td>Multi-Account</td><td><span class="tag y">High</span></td><td class="mono">VTX-850039</td><td style="font-size:11px;color:var(--f)">Same CID across accounts, identical timing</td><td><span class="tag y">Review</span></td></tr>
+      </tbody></table>
+    </div>`;
+}
+
+function adminTickets(){
+  return `
+    <div class="page-header"><div class="page-title">Support Tickets</div></div>
+    <div class="tcard">
+      <div class="tcard-head"><div class="tcard-title">Support Tickets</div><span class="tag y">2 open</span></div>
+      <table><thead><tr><th>ID</th><th>Trader</th><th>Subject</th><th>Category</th><th>Priority</th><th>Status</th><th>Created</th></tr></thead>
+      <tbody>
+        <tr><td class="mono text-b">#TK-201</td><td>Kenji Tanaka</td><td>Phase 2 upgrade confirmation</td><td>Upgrade</td><td><span class="tag b">Medium</span></td><td><span class="tag y">Open</span></td><td style="font-size:11px">Apr 4</td></tr>
+        <tr class="flagged"><td class="mono text-b">#TK-202</td><td>Chen Wei Lin</td><td>Account breach dispute</td><td>Dispute</td><td><span class="tag r">Critical</span></td><td><span class="tag r">Escalated</span></td><td style="font-size:11px">Mar 16</td></tr>
+        <tr><td class="mono text-b">#TK-203</td><td>Alex Morgan</td><td>Payout processing delay</td><td>Payout</td><td><span class="tag y">High</span></td><td><span class="tag y">Open</span></td><td style="font-size:11px">Apr 5</td></tr>
+      </tbody></table>
+    </div>`;
+}
+
+function adminFinance(){
+  return `
+    <div class="page-header"><div class="page-title">Finance</div></div>
+    <div class="stats-grid stats-4">
+      <div class="stat-card g"><div class="stat-label">Gross Revenue</div><div class="stat-value g">$34,280</div></div>
+      <div class="stat-card r"><div class="stat-label">Payouts Made</div><div class="stat-value r">-$5,000</div></div>
+      <div class="stat-card y"><div class="stat-label">Net Revenue</div><div class="stat-value y">$29,280</div></div>
+      <div class="stat-card b"><div class="stat-label">This Month</div><div class="stat-value b">$3,120</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-bottom:20px">
+      <div class="tcard">
+        <div class="tcard-head"><div class="tcard-title">Monthly Revenue</div></div>
+        <div style="padding:16px">${barChart(REV_MONTHS)}</div>
+      </div>
+      <div class="tcard">
+        <div class="tcard-head"><div class="tcard-title">Revenue Split</div></div>
+        <div style="padding:16px">
+          ${[['Challenge Sales','$29,280','72%'],['Renewal Fees','$4,100','10%'],['Reset Fees','$900','2%']].map(([k,v,p])=>`
+          <div style="margin-bottom:12px">
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px">
+              <span style="color:var(--m)">${k}</span><span class="fw7">${v}</span>
+            </div>
+            <div class="prog-bar"><div class="prog-fill" style="width:${p};background:#111"></div></div>
+          </div>`).join('')}
+        </div>
+      </div>
+    </div>
+    <div class="tcard">
+      <div class="tcard-head"><div class="tcard-title">Transactions</div></div>
+      <table><thead><tr><th>Date</th><th>Type</th><th>Description</th><th>Amount</th></tr></thead>
+      <tbody>
+        ${TRADER_ACCOUNTS.filter(a=>a._new).map(a=>{
+          const ch=CHALLENGES.find(c=>c.name===a.type);
+          const p=ch?.sizes[pickedSzIdx]?.p||299;
+          return `<tr><td style="font-size:11px">Today</td><td><span class="tag g">Revenue</span></td><td>Challenge purchase — ${a.type} ${a.size}</td><td class="mono text-g">+$${p}</td></tr>`;
+        }).join('')}
+        <tr><td style="font-size:11px">Apr 23</td><td><span class="tag g">Revenue</span></td><td>Challenge purchase — 1-Step Flex $50K</td><td class="mono text-g">+$299</td></tr>
+        <tr><td style="font-size:11px">Apr 5</td><td><span class="tag r">Payout</span></td><td>Trader payout — Alex Morgan VTX-850042</td><td class="mono text-r">-$2,400</td></tr>
+        <tr><td style="font-size:11px">Mar 28</td><td><span class="tag r">Payout</span></td><td>Trader payout — Alex Morgan VTX-850042</td><td class="mono text-r">-$3,200</td></tr>
+        <tr><td style="font-size:11px">Mar 15</td><td><span class="tag g">Revenue</span></td><td>Challenge purchase — 2-Step $25K</td><td class="mono text-g">+$149</td></tr>
+      </tbody></table>
+    </div>`;
+}
+
+function adminCoupons(){
+  return `
+    <div class="page-header"><div class="page-title">Coupons</div><button class="btn btn-y">+ Create Coupon</button></div>
+    <div class="tcard">
+      <div class="tcard-head"><div class="tcard-title">Active Coupons</div></div>
+      <table><thead><tr><th>Code</th><th>Discount</th><th>Uses</th><th>Limit</th><th>Expires</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        <tr><td class="mono fw7">FLAT20</td><td>20% off all challenges</td><td>12</td><td>100</td><td>Apr 30, 2026</td><td><span class="tag g">Active</span></td><td><button class="btn btn-outline btn-sm">Edit</button></td></tr>
+        <tr><td class="mono fw7">FIRST50</td><td>$50 off first challenge</td><td>47</td><td>50</td><td>May 15, 2026</td><td><span class="tag y">Almost used</span></td><td><button class="btn btn-outline btn-sm">Edit</button></td></tr>
+        <tr><td class="mono fw7">VIP30</td><td>30% off $100K+</td><td>4</td><td>20</td><td>Jun 1, 2026</td><td><span class="tag g">Active</span></td><td><button class="btn btn-outline btn-sm">Edit</button></td></tr>
+      </tbody></table>
+    </div>`;
+}
+
+function adminActivity(){
+  return `
+    <div class="page-header"><div class="page-title">Activity Log</div></div>
+    <div class="tcard">
+      <div class="tcard-head"><div class="tcard-title">All Events</div></div>
+      <div>${AUDIT_LOG.concat(TRADER_ACCOUNTS.filter(a=>a._new).map(a=>({ts:'2026-04-23 '+new Date().toTimeString().slice(0,8),action:`Account provisioned — ${loginEmail.split('@')[0]}, ${a.id} (${a.size})`,result:`MT5 credentials sent to ${loginEmail}`,color:'g'}))).map(ev=>`
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid #f5f5f5">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="pip ${ev.color||'b'}"></span>
+            <div>
+              <div style="font-size:13px;color:#111;font-weight:500">${ev.action}</div>
+              <div style="font-size:11px;color:var(--f)">${ev.result}</div>
+            </div>
+          </div>
+          <span class="mono" style="color:var(--f);font-size:10px;flex-shrink:0;margin-left:20px">${ev.ts}</span>
+        </div>`).join('')}
+      </div>
+    </div>`;
+}
+
+/* ═══════════════════════════════════════════════════
+   OPS PAGES
+═══════════════════════════════════════════════════ */
+function renderOpsPage(id){
+  const mc=document.getElementById('main-content');
+  const pages={
+    'ops-overview':opsOverview,'ops-lifecycle':opsLifecycle,'ops-violations':opsViolations,
+    'ops-payouts':opsPayouts,'ops-trades':opsTrades,'ops-risk':opsRisk,
+    'ops-logins':opsLogins,'ops-strategies':opsStrategies,'ops-webhook':opsWebhook,
+    'ops-audit':opsAudit,'ops-revenue':opsRevenue,
+  };
+  mc.innerHTML=(pages[id]||opsOverview)();
+  renderSidebar('ops');
+}
+
+function opsOverview(){
+  const active=OPS_TRADERS.filter(t=>t.stage==='active').length;
+  const flagged=OPS_TRADERS.filter(t=>t.stage==='flagged').length;
+  const violations=RULE_VIOLATIONS.length;
+  const eligible=OPS_PAYOUT_QUEUE.filter(p=>p.status==='Approved').length;
+  return `
+    <div class="page-header"><div class="page-title">Operations Overview</div><span class="tag g" style="padding:5px 12px"><span class="pulsing" style="display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--g);margin-right:4px"></span>All Systems Operational</span></div>
+    <div class="alert alert-b">
+      <span>ℹ</span>
+      <div><strong>Device Fingerprint (CID) Detection:</strong> CID is generated by MetaTrader from CPU, MAC address, screen resolution and device metrics. More reliable than IP detection. Shared VPS hosting and investor password sharing are <em>not</em> flagged. Only suspicious cross-account patterns trigger alerts.</div>
+    </div>
+    <div class="stats-grid stats-4">
+      <div class="stat-card g"><div class="stat-label">Active Traders</div><div class="stat-value g">${active}</div><div class="stat-sub">Currently trading</div></div>
+      <div class="stat-card r"><div class="stat-label">Flagged Accounts</div><div class="stat-value r">${flagged}</div><div class="stat-sub">Under investigation</div></div>
+      <div class="stat-card r"><div class="stat-label">Rule Violations</div><div class="stat-value r">${violations}</div><div class="stat-sub">This cycle</div></div>
+      <div class="stat-card g"><div class="stat-label">Auto Decisions</div><div class="stat-value g">83%</div><div class="stat-sub">17% manual override</div></div>
+    </div>
+    <div class="stats-grid stats-3">
+      <div class="stat-card r"><div class="stat-label">Critical Risk</div><div class="stat-value r">${OPS_TRADERS.filter(t=>t.riskLevel==='Critical').length}</div><div class="stat-sub">Immediate action needed</div></div>
+      <div class="stat-card y"><div class="stat-label">Under Review</div><div class="stat-value y">${OPS_TRADERS.filter(t=>t.payoutEligibility==='Under Review').length}</div><div class="stat-sub">Payout compliance hold</div></div>
+      <div class="stat-card b"><div class="stat-label">CID Clusters</div><div class="stat-value b">3</div><div class="stat-sub">Shared device fingerprint</div></div>
+    </div>
+    <div class="tcard">
+      <div class="tcard-head"><div class="tcard-title">Trader Overview</div></div>
+      <table><thead><tr><th>Trader</th><th>Stage</th><th>P&L</th><th>Risk</th><th>Payout Eligibility</th><th>Violations</th></tr></thead>
+      <tbody>${OPS_TRADERS.slice(0,8).map(t=>`
+        <tr class="${t.hasViolation?'flagged':''}">
+          <td><div style="display:flex;align-items:center;gap:8px">
+            <div style="width:28px;height:28px;border-radius:50%;background:#f5f5f5;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#555;border:1px solid var(--border)">${t.avatar}</div>
+            <div><div class="fw6">${t.name}</div><div class="mono" style="color:var(--f)">${t.id}</div></div>
+          </div></td>
+          <td><span class="tag ${stageTag(t.stage)}">${t.stage}</span></td>
+          <td class="mono ${pnlColor(t.pnl)}">${t.pnl!==0?(t.pnl>0?'+':'')+'$'+Math.abs(t.pnl).toLocaleString():'—'}</td>
+          <td><span class="tag ${riskTag(t.riskLevel)}">${t.riskLevel}</span></td>
+          <td><span class="tag ${t.payoutEligibility==='Eligible'?'g':t.payoutEligibility==='Not Eligible'?'r':'y'}">${t.payoutEligibility}</span></td>
+          <td>${t.hasViolation?`<span class="tag r">Violation on file</span>`:'<span style="color:var(--ff);font-size:12px">Clean</span>'}</td>
+        </tr>`).join('')}</tbody></table>
+    </div>`;
+}
+
+function opsLifecycle(){
+  const stages=['lead','signup','active','passed','failed','flagged'];
+  return `
+    <div class="page-header"><div class="page-title">Trader Lifecycle</div></div>
+    <div class="stats-grid" style="grid-template-columns:repeat(6,1fr)">
+      ${stages.map(s=>{
+        const ct=OPS_TRADERS.filter(t=>t.stage===s).length;
+        return `<div class="stat-card"><div class="stat-label">${s.toUpperCase()}</div><div class="stat-value ${stageTag(s)==='g'?'g':stageTag(s)==='r'?'r':stageTag(s)==='y'?'y':''}">${ct}</div></div>`;
+      }).join('')}
+    </div>
+    <div class="tcard" style="margin-bottom:20px">
+      <div class="tcard-head"><div class="tcard-title">Trader Journey</div></div>
+      <div style="padding:20px;display:flex;align-items:center">
+        ${['Lead','Signup','Payment','Phase 1','Phase 2','Funded'].map((s,i,arr)=>`
+          <div style="display:flex;align-items:center;flex:1">
+            <div style="flex:1;text-align:center">
+              <div style="width:32px;height:32px;border-radius:50%;border:2px solid #111;background:rgba(255,215,0,0.08);display:flex;align-items:center;justify-content:center;margin:0 auto 8px;font-size:11px;font-weight:700">${i+1}</div>
+              <div style="font-size:11px;font-weight:500">${s}</div>
+            </div>
+            ${i<arr.length-1?`<div style="width:20px;height:1px;background:var(--border);flex-shrink:0"></div>`:''}
+          </div>`).join('')}
+      </div>
+    </div>
+    <div class="tcard">
+      <div class="tcard-head"><div class="tcard-title">All Traders</div><span class="tag gray">${OPS_TRADERS.length}</span></div>
+      <table><thead><tr><th>Trader</th><th>Stage</th><th>Challenge</th><th>P&L</th><th>Risk</th><th>Payout Eligibility</th><th>Violations</th></tr></thead>
+      <tbody>${OPS_TRADERS.map(t=>`
+        <tr class="${t.hasViolation?'flagged':''}">
+          <td><div style="display:flex;align-items:center;gap:8px">
+            <div style="width:28px;height:28px;border-radius:50%;background:#f5f5f5;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;border:1px solid var(--border)">${t.avatar}</div>
+            <div><div class="fw6">${t.name}</div><div class="mono" style="color:var(--f)">${t.id}</div></div>
+          </div></td>
+          <td><span class="tag ${stageTag(t.stage)}">${t.stage}</span></td>
+          <td class="mono" style="color:var(--f)">${t.accountSize?'Phase 2':'—'}</td>
+          <td class="mono ${pnlColor(t.pnl)}">${t.pnl!==0?(t.pnl>0?'+':'')+'$'+Math.abs(t.pnl).toLocaleString():'—'}</td>
+          <td><span class="tag ${riskTag(t.riskLevel)}">${t.riskLevel}</span></td>
+          <td><span class="tag ${t.payoutEligibility==='Eligible'?'g':t.payoutEligibility==='Not Eligible'?'r':'y'}">${t.payoutEligibility}</span></td>
+          <td>${t.hasViolation?`<span class="tag r">Active</span>`:'<span style="color:var(--ff);font-size:12px">None</span>'}</td>
+        </tr>`).join('')}</tbody></table>
+    </div>`;
+}
+
+function opsViolations(){
+  return `
+    <div class="page-header"><div class="page-title">Rule Violations Panel</div></div>
+    <div class="stats-grid stats-4">
+      <div class="stat-card r"><div class="stat-label">Total</div><div class="stat-value r">${RULE_VIOLATIONS.length}</div></div>
+      <div class="stat-card r"><div class="stat-label">High Severity</div><div class="stat-value r">${RULE_VIOLATIONS.filter(v=>v.severity==='High').length}</div></div>
+      <div class="stat-card g"><div class="stat-label">Auto-Detected</div><div class="stat-value g">${RULE_VIOLATIONS.filter(v=>v.detection==='Auto').length}</div></div>
+      <div class="stat-card y"><div class="stat-label">Manual Review</div><div class="stat-value y">${RULE_VIOLATIONS.filter(v=>v.detection==='Manual').length}</div></div>
+    </div>
+    <div class="tcard">
+      <div class="tcard-head"><div class="tcard-title">Rule Violations</div><span class="tag r">${RULE_VIOLATIONS.length} violations</span></div>
+      <table><thead><tr><th>Trader</th><th>Account</th><th>Rule Broken</th><th>Severity</th><th>Detection</th><th>Timestamp</th><th>Detail</th></tr></thead>
+      <tbody>${RULE_VIOLATIONS.sort((a,b)=>['High','Medium','Low'].indexOf(a.severity)-['High','Medium','Low'].indexOf(b.severity)).map(v=>`
+        <tr class="${v.severity==='High'?'flagged':''}">
+          <td class="fw6">${v.trader}</td>
+          <td class="mono" style="color:var(--f)">${v.accountId}</td>
+          <td><div style="display:flex;align-items:center;gap:6px"><span class="pip ${v.severity==='High'?'r':v.severity==='Medium'?'y':'b'}"></span><span class="fw6">${v.rule}</span></div></td>
+          <td><span class="tag ${v.severity==='High'?'r':v.severity==='Medium'?'y':'b'}">${v.severity}</span></td>
+          <td><span class="tag ${v.detection==='Auto'?'g':'b'}">${v.detection}</span></td>
+          <td class="mono" style="color:var(--f);font-size:10px;white-space:nowrap">${v.ts}</td>
+          <td style="font-size:11px;color:var(--f);max-width:260px">${v.detail}</td>
+        </tr>`).join('')}</tbody></table>
+    </div>`;
+}
+
+function opsPayouts(){
+  return `
+    <div class="page-header"><div class="page-title">Payout Engine</div></div>
+    <div class="stats-grid stats-4">
+      <div class="stat-card y"><div class="stat-label">Processing</div><div class="stat-value y">${OPS_PAYOUT_QUEUE.filter(p=>p.status==='Pending').length}</div></div>
+      <div class="stat-card g"><div class="stat-label">Auto-Approved</div><div class="stat-value g">${OPS_PAYOUT_QUEUE.filter(p=>p.status==='Approved').length}</div></div>
+      <div class="stat-card r"><div class="stat-label">Auto-Blocked</div><div class="stat-value r">${OPS_PAYOUT_QUEUE.filter(p=>p.status==='Flagged').length}</div></div>
+      <div class="stat-card g"><div class="stat-label">Total Approved</div><div class="stat-value g">$${OPS_PAYOUT_QUEUE.filter(p=>p.status==='Approved').reduce((s,p)=>s+p.profit,0).toLocaleString()}</div></div>
+    </div>
+    <div class="tcard">
+      <div class="tcard-head">
+        <div><div class="tcard-title">Automated Payout Queue</div><div class="tcard-sub">System validates every payout against rules, risk score, and AML — no manual approval needed</div></div>
+        <div style="display:flex;gap:8px"><span class="tag y">${OPS_PAYOUT_QUEUE.filter(p=>p.status==='Pending').length} processing</span><span class="tag r">${OPS_PAYOUT_QUEUE.filter(p=>p.status==='Flagged').length} blocked</span></div>
+      </div>
+      <table><thead><tr><th>Trader</th><th>Account ID</th><th>Profit</th><th>Status</th><th>System Reason</th><th>Outcome</th></tr></thead>
+      <tbody>${OPS_PAYOUT_QUEUE.map(p=>`
+        <tr class="${p.status==='Flagged'?'flagged':''}">
+          <td class="fw6">${p.trader}</td>
+          <td class="mono" style="color:var(--f)">${p.accountId}</td>
+          <td class="mono ${p.profit>0?'text-g':''}">${p.profit>0?'$'+p.profit.toLocaleString():'—'}</td>
+          <td><span class="tag ${p.status==='Approved'?'g':p.status==='Flagged'?'r':'y'}">${p.status}</span></td>
+          <td style="font-size:11px;color:${p.status==='Flagged'?'var(--r)':'var(--f)'}">
+            ${p.reason||'All checks passed'}
+          </td>
+          <td>
+            <div style="display:flex;align-items:center;gap:5px">
+              <span class="pip ${p.status==='Approved'?'g':p.status==='Flagged'?'r':'y'}"></span>
+              <span style="font-size:11px;font-weight:700;color:${p.status==='Approved'?'var(--g)':p.status==='Flagged'?'var(--r)':'#b45309'}">
+                ${p.status==='Approved'?'Auto-Processed':p.status==='Flagged'?'Auto-Blocked':'Validating...'}
+              </span>
+            </div>
+          </td>
+        </tr>`).join('')}</tbody></table>
+    </div>`;
+}
+
+function opsTrades(){
+  return `
+    <div class="page-header"><div class="page-title">Trades Monitor</div></div>
+    <div class="stats-grid stats-4">
+      <div class="stat-card g"><div class="stat-label">Total Trades</div><div class="stat-value g">${OPS_TRADES.length}</div></div>
+      <div class="stat-card r"><div class="stat-label">Violations</div><div class="stat-value r">${OPS_TRADES.filter(t=>t.violation==='Yes').length}</div></div>
+      <div class="stat-card g"><div class="stat-label">Total P&L</div><div class="stat-value g">$${OPS_TRADES.reduce((s,t)=>s+t.pnl,0).toLocaleString()}</div></div>
+      <div class="stat-card b"><div class="stat-label">Avg Lots</div><div class="stat-value b">${(OPS_TRADES.reduce((s,t)=>s+t.lots,0)/OPS_TRADES.length).toFixed(2)}</div></div>
+    </div>
+    <div class="tcard">
+      <div class="tcard-head"><div class="tcard-title">Trades Monitor</div></div>
+      <table><thead><tr><th>User</th><th>Account</th><th>Symbol</th><th>Direction</th><th>Lot Size</th><th>P&L</th><th>Violation</th></tr></thead>
+      <tbody>${OPS_TRADES.map(t=>`
+        <tr class="${t.violation==='Yes'?'flagged':''}">
+          <td class="fw6">${t.user}</td>
+          <td class="mono" style="background:#f9f9f9;padding:3px 8px;border-radius:4px;font-size:11px">${t.account}</td>
+          <td class="fw7">${t.symbol}</td>
+          <td><span class="tag ${t.direction==='Buy'?'g':'r'}">${t.direction}</span></td>
+          <td class="mono">${t.lots.toFixed(2)}</td>
+          <td class="mono ${pnlColor(t.pnl)} fw7">${t.pnl>=0?'+':''}$${Math.abs(t.pnl).toLocaleString()}</td>
+          <td>${t.violation==='Yes'?`<div style="display:flex;align-items:center;gap:6px"><span class="pip r"></span><span style="font-size:11px;color:var(--r);font-weight:600">${t.violationDetail}</span></div>`:`<div style="display:flex;align-items:center;gap:6px"><span class="pip g"></span><span style="font-size:11px;color:var(--g);font-weight:600">No</span></div>`}</td>
+        </tr>`).join('')}</tbody></table>
+    </div>`;
+}
+
+function opsRisk(){
+  const ipClusters={};
+  OPS_TRADERS.forEach(t=>{if(t.ip)ipClusters[t.ip]=(ipClusters[t.ip]||[]);ipClusters[t.ip].push(t.name);});
+  const sharedIPs=Object.entries(ipClusters).filter(([,names])=>names.length>1);
+
+  return `
+    <div class="page-header"><div class="page-title">Risk Detection Board</div></div>
+    <div class="alert alert-b">
+      <span>ℹ</span>
+      <div><strong>CID Detection:</strong> CID (Client ID) is a MetaTrader hardware fingerprint. Sharing across accounts indicates multi-account fraud. IP clusters are supplementary evidence. Tor Browser usage is a strong fraud signal.</div>
+    </div>
+    <div class="stats-grid stats-4">
+      <div class="stat-card r"><div class="stat-label">Critical Risk</div><div class="stat-value r">${OPS_TRADERS.filter(t=>t.riskLevel==='Critical').length}</div></div>
+      <div class="stat-card r"><div class="stat-label">High Risk</div><div class="stat-value r">${OPS_TRADERS.filter(t=>t.riskLevel==='High').length}</div></div>
+      <div class="stat-card y"><div class="stat-label">CID Clusters</div><div class="stat-value y">${OPS_TRADERS.filter(t=>t.cids&&t.cids.length>0).length}</div></div>
+      <div class="stat-card b"><div class="stat-label">IP Clusters</div><div class="stat-value b">${sharedIPs.length}</div></div>
+    </div>
+    ${sharedIPs.length>0?`
+    <div class="alert alert-y">
+      <span>⚠</span>
+      <div>
+        <strong>IP Cluster Detected:</strong><br>
+        ${sharedIPs.map(([ip,names])=>`<span class="mono">${ip}</span> — shared by: <strong>${names.join(', ')}</strong>`).join('<br>')}
+      </div>
+    </div>`:''}
+    <div class="tcard">
+      <div class="tcard-head">
+        <div><div class="tcard-title">Risk Decision Board</div><div class="tcard-sub">CID fingerprinting + behavioural analysis. Click rows for detail.</div></div>
+        <span class="tag r">${OPS_TRADERS.filter(t=>t.riskLevel==='Critical'||t.riskLevel==='High').length} high risk</span>
+      </div>
+      <table><thead><tr><th>Trader</th><th>IP Address</th><th>Risk Level</th><th>CID Match</th><th>Flags</th><th>Payout Impact</th><th>Auto Outcome</th></tr></thead>
+      <tbody>${OPS_TRADERS.map(t=>{
+        const sharedIP=sharedIPs.find(([ip])=>ip===t.ip);
+        const hasCID=t.cids&&t.cids.length>0;
+        const flags=[];
+        if(hasCID)flags.push({label:'CID Match',c:'r'});
+        if(sharedIP)flags.push({label:'IP Cluster',c:'y'});
+        if(t.email.includes('temp'))flags.push({label:'Temp Email',c:'y'});
+        if(t.hasViolation)flags.push({label:'Violation',c:'r'});
+        const outcome=t.riskLevel==='Critical'?{label:'Auto-Frozen',c:'r'}:t.riskLevel==='High'?{label:'Escalated',c:'o'}:t.riskLevel==='Elevated'?{label:'Review',c:'y'}:{label:'Auto-Clear',c:'g'};
+        const payImpact=t.riskLevel==='Critical'?{label:'Blocked',c:'r'}:t.riskLevel==='High'?{label:'At Risk',c:'y'}:t.payoutEligibility==='Eligible'?{label:'Eligible',c:'g'}:{label:'Not Eligible',c:'gray'};
+        return `<tr class="${t.riskLevel==='Critical'||t.riskLevel==='High'?'flagged':''}">
+          <td><div style="display:flex;align-items:center;gap:8px">
+            <div style="width:28px;height:28px;border-radius:50%;background:#f5f5f5;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;border:1px solid var(--border)">${t.avatar}</div>
+            <div><div class="fw6">${t.name}</div><div class="mono" style="color:var(--f)">${t.id} · ${t.country}</div></div>
+          </div></td>
+          <td><div class="mono" style="color:${sharedIP?'var(--o)':'var(--f)'}">${t.ip}</div>${sharedIP?`<div style="font-size:9px;color:var(--o);font-weight:700">SHARED IP</div>`:''}</td>
+          <td><span class="tag ${riskTag(t.riskLevel)}">${t.riskLevel}</span><div style="font-size:10px;color:var(--f);margin-top:3px">Score ${t.riskScore}/100</div></td>
+          <td>${hasCID?`<div style="font-size:11px;color:var(--r);font-weight:600">Match: ${t.cids.join(', ')}</div>`:`<span style="color:var(--ff);font-size:12px">None</span>`}</td>
+          <td><div style="display:flex;gap:3px;flex-wrap:wrap">${flags.map(f=>`<span class="tag ${f.c}">${f.label}</span>`).join('')||'<span style="color:var(--ff);font-size:12px">Clean</span>'}</div></td>
+          <td><span class="tag ${payImpact.c}">${payImpact.label}</span></td>
+          <td><div style="display:flex;align-items:center;gap:5px"><span class="pip ${outcome.c}"></span><span style="font-size:11px;font-weight:700;color:${outcome.c==='g'?'var(--g)':outcome.c==='r'?'var(--r)':'var(--o)'}">${outcome.label}</span></div></td>
+        </tr>`;
+      }).join('')}</tbody></table>
+    </div>`;
+}
+
+function opsLogins(){
+  const ipClusters={};
+  OPS_LOGINS.forEach(l=>{ipClusters[l.ip]=(ipClusters[l.ip]||0)+1;});
+  return `
+    <div class="page-header"><div class="page-title">Login History</div></div>
+    <div class="stats-grid stats-4">
+      <div class="stat-card g"><div class="stat-label">Total Logins</div><div class="stat-value g">${OPS_LOGINS.length}</div></div>
+      <div class="stat-card r"><div class="stat-label">Failed</div><div class="stat-value r">${OPS_LOGINS.filter(l=>l.status==='failed').length}</div></div>
+      <div class="stat-card b"><div class="stat-label">Unique IPs</div><div class="stat-value b">${new Set(OPS_LOGINS.map(l=>l.ip)).size}</div></div>
+      <div class="stat-card y"><div class="stat-label">IP Clusters</div><div class="stat-value y">${Object.entries(ipClusters).filter(([,c])=>c>1).length}</div></div>
+    </div>
+    ${Object.entries(ipClusters).filter(([,c])=>c>1).length>0?`
+    <div class="alert alert-y">
+      <span>⚠</span>
+      <div><strong>IP Cluster Detection:</strong><br>
+        ${Object.entries(ipClusters).filter(([,c])=>c>1).map(([ip,count])=>{
+          const users=[...new Set(OPS_LOGINS.filter(l=>l.ip===ip).map(l=>l.user))];
+          return `<span class="mono">${ip}</span> — ${count} logins across ${users.length} users: <strong>${users.join(', ')}</strong>`;
+        }).join('<br>')}
+      </div>
+    </div>`:''}
+    <div class="tcard">
+      <div class="tcard-head"><div class="tcard-title">Login History</div></div>
+      <table><thead><tr><th>User</th><th>IP Address</th><th>Device</th><th>Browser</th><th>OS</th><th>Status</th><th>Date & Time</th></tr></thead>
+      <tbody>${OPS_LOGINS.map(l=>{
+        const shared=ipClusters[l.ip]>1;
+        const torFlag=l.browser.includes('Tor');
+        return `<tr class="${l.status==='failed'||torFlag?'flagged':''}">
+          <td><div class="fw6">${l.user}</div><div class="mono" style="color:var(--f)">${l.email}</div></td>
+          <td><div class="mono" style="color:${shared?'var(--o)':'var(--m)'}">${l.ip}</div>${shared?`<span style="font-size:9px;background:rgba(234,88,12,0.1);color:var(--o);border:1px solid rgba(234,88,12,0.2);border-radius:3px;padding:1px 5px;font-weight:700">SHARED</span>`:''}</td>
+          <td>${l.device==='Mobile'?'📱':'🖥'} ${l.device}</td>
+          <td style="${torFlag?'color:var(--r);font-weight:700':''}">
+            ${torFlag?'⚠ ':''} ${l.browser}
+          </td>
+          <td>${l.os}</td>
+          <td><span class="tag ${l.status==='success'?'g':'r'}">${l.status}</span></td>
+          <td class="mono" style="color:var(--f)">${l.ts}</td>
+        </tr>`;
+      }).join('')}</tbody></table>
+    </div>`;
+}
+
+function opsStrategies(){
+  const strategies=[
+    {id:"SR-001",trader:"Kofi Asante",email:"k.asante@proton.me",account:"MT5-8822",challenge:"Phase 2",file:"Trading_Strategy_KA.pdf",submitted:"2024-11-12",status:"Pending",notes:""},
+    {id:"SR-002",trader:"Priya Nair",email:"priya.n@outlook.com",account:"MT5-8815",challenge:"Phase 2",file:"Scalping_Strategy_PN.pdf",submitted:"2024-11-11",status:"Approved",notes:"Clear risk parameters. Solid edge on GBPUSD sessions."},
+    {id:"SR-003",trader:"Wei Zhang",email:"wzhang@corp.com",account:"MT5-8831",challenge:"Phase 2",file:"NASDAQ_Breakout_WZ.pdf",submitted:"2024-11-10",status:"Approved",notes:"Well-documented NASDAQ pre-market breakout strategy."},
+    {id:"SR-004",trader:"Marcus Chen",email:"m.chen@gmail.com",account:"MT5-8821",challenge:"Phase 1",file:"EURUSD_Swing_MC.pdf",submitted:"2024-11-09",status:"Pending",notes:""},
+    {id:"SR-005",trader:"Jordan Rivers",email:"jrivers@yahoo.com",account:"MT5-8809",challenge:"Phase 1",file:"Gold_Scalp_JR.pdf",submitted:"2024-11-07",status:"Rejected",notes:"No risk management framework. Strategy relies on news event gambling."},
+  ];
+  return `
+    <div class="page-header"><div class="page-title">Strategy Reviews</div></div>
+    <div class="stats-grid stats-4">
+      <div class="stat-card g"><div class="stat-label">Total</div><div class="stat-value g">${strategies.length}</div></div>
+      <div class="stat-card y"><div class="stat-label">Pending</div><div class="stat-value y">${strategies.filter(s=>s.status==='Pending').length}</div></div>
+      <div class="stat-card g"><div class="stat-label">Approved</div><div class="stat-value g">${strategies.filter(s=>s.status==='Approved').length}</div></div>
+      <div class="stat-card r"><div class="stat-label">Rejected</div><div class="stat-value r">${strategies.filter(s=>s.status==='Rejected').length}</div></div>
+    </div>
+    <div class="tcard">
+      <div class="tcard-head"><div class="tcard-title">Strategy Reviews</div></div>
+      <table><thead><tr><th>Trader</th><th>Account</th><th>Challenge</th><th>File</th><th>Submitted</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>${strategies.map(s=>`
+        <tr>
+          <td><div class="fw6">${s.trader}</div><div class="mono" style="color:var(--f)">${s.email}</div></td>
+          <td class="mono" style="background:#f9f9f9;padding:3px 8px;border-radius:4px;font-size:11px">${s.account}</td>
+          <td><span class="tag b">${s.challenge}</span></td>
+          <td><div style="display:flex;align-items:center;gap:5px">📄 <span style="font-size:12px;color:#b45309;cursor:pointer">${s.file}</span></div></td>
+          <td style="color:var(--f)">${s.submitted}</td>
+          <td><span class="tag ${s.status==='Approved'?'g':s.status==='Rejected'?'r':'y'}">${s.status}</span></td>
+          <td>
+            ${s.status==='Pending'?`<div style="display:flex;gap:5px">
+              <button onclick="this.parentElement.parentElement.querySelector('.tag').className='tag g';this.parentElement.remove()" class="btn btn-green btn-sm">✓ Approve</button>
+              <button onclick="this.parentElement.parentElement.querySelector('.tag').className='tag r';this.parentElement.remove()" class="btn btn-danger btn-sm">✕ Reject</button>
+            </div>`:`<span style="font-size:11px;color:var(--f);max-width:200px">${s.notes?s.notes.slice(0,40)+'…':''}</span>`}
+          </td>
+        </tr>`).join('')}</tbody></table>
+    </div>`;
+}
+
+let webhookLog=[
+  {id:1,event:"payment.completed",trader:"T001",ts:"09:14",ok:true,action:"Account MT5-8821 provisioned"},
+  {id:2,event:"account.created",trader:"T001",ts:"09:15",ok:true,action:"Welcome email sent to m.chen@gmail.com"},
+  {id:3,event:"challenge.failed",trader:"T003",ts:"14:30",ok:true,action:"Support ticket TK-001 created"},
+  {id:4,event:"risk.flagged",trader:"T006",ts:"07:05",ok:"warn",action:"Risk team alerted — DV suspended"},
+  {id:5,event:"payment.failed",trader:"T004",ts:"16:44",ok:false,action:"Retry queued for 17:44"},
+];
+
+function opsWebhook(){
+  return `
+    <div class="page-header"><div class="page-title">Automation Engine</div></div>
+    <div class="stats-grid stats-4">
+      <div class="stat-card g"><div class="stat-label">Webhooks Fired</div><div class="stat-value g">847</div><div class="stat-trend up">↑ 6% vs last month</div></div>
+      <div class="stat-card g"><div class="stat-label">Success Rate</div><div class="stat-value g">98.2%</div></div>
+      <div class="stat-card b"><div class="stat-label">Avg Latency</div><div class="stat-value b">143ms</div></div>
+      <div class="stat-card y"><div class="stat-label">Active Triggers</div><div class="stat-value y">4</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:20px">
+      ${[
+        {trigger:"payment.completed",label:"Create Trading Account",desc:"Provisions MT4/MT5 with leverage, lot size, and drawdown limits set per plan.",count:61,c:'g'},
+        {trigger:"account.created",label:"Send Welcome Email",desc:"Sends onboarding sequence — login credentials, challenge rules, video guides.",count:61,c:'b'},
+        {trigger:"challenge.failed",label:"Create Support Ticket",desc:"Auto-opens a ticket, notifies risk team, and queues a retry-discount offer.",count:12,c:'r'},
+        {trigger:"risk.flagged",label:"Suspend & Alert Compliance",desc:"Suspends account access, sends alert, schedules manual review within 2 hours.",count:3,c:'y'},
+      ].map(wf=>`
+      <div class="tcard">
+        <div style="padding:16px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+            <div>
+              <div class="mono" style="color:var(--f);font-size:10px;margin-bottom:5px">${wf.trigger}</div>
+              <div style="font-size:14px;font-weight:700">${wf.label}</div>
+            </div>
+            <span class="tag ${wf.c}" style="flex-shrink:0;margin-left:8px">${wf.count}×</span>
+          </div>
+          <div style="font-size:12px;color:var(--f);line-height:1.65">${wf.desc}</div>
+        </div>
+      </div>`).join('')}
+    </div>
+    <div class="tcard">
+      <div class="tcard-head">
+        <div><div class="tcard-title">Live Event Stream</div><div class="tcard-sub">Click a trigger to simulate a webhook event</div></div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--g)"><span class="pulsing pip g"></span>Listening</div>
+      </div>
+      <div style="padding:14px 18px;display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--border)">
+        ${[{id:"payment.completed",label:"Payment Received",c:'g'},{id:"account.created",label:"Account Created",c:'b'},{id:"challenge.failed",label:"Challenge Failed",c:'r'},{id:"risk.flagged",label:"Risk Flag",c:'y'}].map(t=>`
+        <button onclick="fireWebhook('${t.id}','${t.label}','${t.c}')" style="padding:6px 14px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;font-family:'Syne',sans-serif;border:1px solid var(--border);background:#fff;color:#555;transition:all 0.12s">${t.label}</button>`).join('')}
+      </div>
+      <div class="wh-log">
+        <div class="wh-row wh-head" style="display:grid;grid-template-columns:10px 180px 60px 1fr 60px">
+          <span></span><span>EVENT</span><span>TRADER</span><span>ACTION</span><span>TIME</span>
+        </div>
+        <div id="webhook-rows">${renderWebhookRows()}</div>
+      </div>
+    </div>`;
+}
+
+function renderWebhookRows(){
+  return webhookLog.map((e,i)=>`
+    <div style="display:grid;grid-template-columns:10px 180px 60px 1fr 60px;padding:9px 14px;border-bottom:1px solid #f5f5f5;align-items:center;background:${i===0?'rgba(22,163,74,0.02)':''}">
+      <div class="pip ${e.ok===true?'g':e.ok==='warn'?'y':'r'}" style="width:6px;height:6px"></div>
+      <span style="font-size:11px;color:${e.ok===true?'var(--g)':'var(--r)'}">${e.event}</span>
+      <span style="font-size:11px;color:var(--f)">${e.trader}</span>
+      <span style="font-size:11px">${e.action}</span>
+      <span style="font-size:10px;color:var(--f)">${e.ts}</span>
+    </div>`).join('');
+}
+
+function fireWebhook(eventId,label,c){
+  const traders=['T001','T002','T003','T005'];
+  const t=traders[Math.floor(Math.random()*traders.length)];
+  const ts=new Date().toTimeString().slice(0,5);
+  const actions={
+    'payment.completed':`Account ${t}-MT5 provisioned`,
+    'account.created':`Welcome email sent to trader@platform.com`,
+    'challenge.failed':`Support ticket created for ${t}`,
+    'risk.flagged':`Risk team alerted — ${t} suspended`
+  };
+  webhookLog=[{id:Date.now(),event:eventId,trader:t,ts,ok:eventId.includes('fail')?false:eventId.includes('risk')?'warn':true,action:actions[eventId]},...webhookLog.slice(0,6)];
+  const rows=document.getElementById('webhook-rows');
+  if(rows)rows.innerHTML=renderWebhookRows();
+}
+
+function opsAudit(){
+  return `
+    <div class="page-header"><div class="page-title">Audit Log</div></div>
+    <div class="stats-grid stats-4">
+      <div class="stat-card g"><div class="stat-label">Total Events</div><div class="stat-value g">${AUDIT_LOG.length}</div></div>
+      <div class="stat-card r"><div class="stat-label">Risk Events</div><div class="stat-value r">2</div></div>
+      <div class="stat-card g"><div class="stat-label">Approved</div><div class="stat-value g">4</div></div>
+      <div class="stat-card y"><div class="stat-label">Pending Review</div><div class="stat-value y">1</div></div>
+    </div>
+    <div class="tcard">
+      <div class="tcard-head"><div class="tcard-title">Compliance Audit Log</div><div class="tcard-sub">Immutable record of all compliance and operational events</div></div>
+      <table><thead><tr><th>Timestamp</th><th>Action</th><th>Result</th></tr></thead>
+      <tbody>${AUDIT_LOG.concat(TRADER_ACCOUNTS.filter(a=>a._new).map(a=>({ts:'2026-04-23 '+new Date().toTimeString().slice(0,8),action:`Account provisioned — ${loginEmail.split('@')[0]}, ${a.id} (${a.size})`,result:`MT5 credentials sent to ${loginEmail}`,color:'g'}))).map(ev=>`
+        <tr>
+          <td class="mono" style="color:var(--f);white-space:nowrap;font-size:10px">${ev.ts}</td>
+          <td><div style="display:flex;align-items:center;gap:8px"><span class="pip ${ev.color||'b'}"></span><span style="font-size:13px">${ev.action}</span></div></td>
+          <td style="font-size:12px;color:${ev.color==='g'?'var(--g)':ev.color==='r'?'var(--r)':'var(--m)'}">${ev.result}</td>
+        </tr>`).join('')}</tbody></table>
+    </div>`;
+}
+
+function opsRevenue(){
+  return `
+    <div class="page-header"><div class="page-title">Revenue Analytics</div></div>
+    <div class="stats-grid stats-4">
+      <div class="stat-card g"><div class="stat-label">Total Revenue</div><div class="stat-value g">$34.1k</div><div class="stat-trend up">↑ 18.7% vs last month</div></div>
+      <div class="stat-card g"><div class="stat-label">Net Profit</div><div class="stat-value g">$24.5k</div><div class="stat-sub">72% margin</div></div>
+      <div class="stat-card y"><div class="stat-label">Affiliate Payouts</div><div class="stat-value y">$1.2k</div><div class="stat-sub">3 active partners</div></div>
+      <div class="stat-card b"><div class="stat-label">Avg Per Trader</div><div class="stat-value b">$562</div><div class="stat-sub">Funded accounts only</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-bottom:20px">
+      <div class="tcard">
+        <div class="tcard-head"><div class="tcard-title">Revenue by Month</div></div>
+        <div style="padding:16px">
+          <div style="font-size:28px;font-weight:800;color:#111;letter-spacing:-0.03em">$34,100</div>
+          <div style="color:var(--g);font-size:13px;font-weight:700;margin-bottom:12px">↑ 18.7% vs March</div>
+          ${barChart(REV_MONTHS)}
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="tcard-head"><div class="tcard-title">Conversion Funnel</div></div>
+        <div style="padding:16px">
+          ${[{label:'Leads',n:142},{label:'Signups',n:87},{label:'Paid',n:61},{label:'Active',n:44}].map((d,i,arr)=>{
+            const pct=(d.n/142)*100;
+            const drop=i>0?Math.round((d.n/arr[i-1].n)*100):null;
+            return `<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px"><span style="color:var(--m)">${d.label}</span><div style="display:flex;gap:8px">${drop?`<span style="color:var(--f);font-size:10px">${drop}% conv.</span>`:''}<span class="fw7">${d.n}</span></div></div><div class="prog-bar"><div class="prog-fill" style="width:${pct}%;background:${i===3?'var(--g)':i===2?'#8b5cf6':i===1?'var(--b)':'#ccc'}"></div></div></div>`;
+          }).join('')}
+          <div style="margin-top:12px;padding:10px;background:#f9f9f9;border-radius:8px;text-align:center">
+            <div style="font-size:10px;color:var(--f);text-transform:uppercase;letter-spacing:0.06em;font-weight:700">Lead → Active</div>
+            <div style="font-size:22px;font-weight:800;color:var(--g)">31.0%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tcard">
+      <div class="tcard-head"><div class="tcard-title">Affiliate Performance</div></div>
+      <table><thead><tr><th>Partner</th><th>Referrals</th><th>Revenue</th><th>Commission</th><th>Conv. Rate</th></tr></thead>
+      <tbody>
+        <tr><td class="fw6">TradeMaster Blog</td><td>4</td><td class="text-g">$3,200</td><td class="text-y" style="color:#b45309">$640</td><td><div class="prog-bar" style="width:80px"><div class="prog-fill" style="width:75%;background:var(--g)"></div></div> 75%</td></tr>
+        <tr><td class="fw6">FX Academy</td><td>3</td><td class="text-g">$2,100</td><td class="text-y" style="color:#b45309">$420</td><td><div class="prog-bar" style="width:80px"><div class="prog-fill" style="width:100%;background:var(--g)"></div></div> 100%</td></tr>
+        <tr><td class="fw6">Alpha Signals</td><td>2</td><td class="text-g">$800</td><td class="text-y" style="color:#b45309">$160</td><td><div class="prog-bar" style="width:80px"><div class="prog-fill" style="width:50%;background:#ddd"></div></div> 50%</td></tr>
+      </tbody></table>
+    </div>`;
+}
+
+/* ═══════════════════════════════════════════════════
+   WEBSITE / PRICING
+═══════════════════════════════════════════════════ */
+function scrollSite(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'});}
+
+function setChType(i,el){
+  siteChType=i;siteSzIdx=Math.min(siteSzIdx,CHALLENGES[i].sizes.length-1);
+  document.querySelectorAll('.ch-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  renderSitePricing();
+}
+
+function renderSitePricing(){
+  const ch=CHALLENGES[siteChType];const sel=ch.sizes[siteSzIdx];
+  document.getElementById('site-sizes').innerHTML=ch.sizes.map((s,i)=>`<button class="sz-tab${i===siteSzIdx?' active':''}" onclick="setSzIdx(${i})">${s.s}</button>`).join('');
+  const rulesHtml=Object.entries(ch.rules).map(([k,v])=>`<div class="rule-box"><div class="rule-key">${k}</div><div class="rule-val">${v}</div></div>`).join('');
+  document.getElementById('site-pricing-card').innerHTML=`
+    <div class="pricing-card">
+      <div class="pricing-head"><div><div class="pricing-name">${ch.name}</div><div class="pricing-size">${sel.s} Account</div></div>
+        <div class="pricing-price"><div class="pricing-price-label">One-time fee</div><div class="pricing-price-val">$${sel.p}</div></div>
+      </div>
+      <div class="pricing-rules">${rulesHtml}</div>
+      <div class="pricing-footer"><button class="purchase-btn" onclick="openCheckout(${siteChType},${siteSzIdx})">Purchase Challenge — $${sel.p}</button></div>
+    </div>`;
+}
+
+function setSzIdx(i){siteSzIdx=i;renderSitePricing();}
+
+function renderFAQ(){
+  document.getElementById('faq-list').innerHTML=FAQS_DATA.map((f,i)=>`
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(${i})">
+        <span>${f.q}</span><span class="faq-toggle" id="faq-t-${i}">+</span>
+      </div>
+      <div class="faq-a" id="faq-a-${i}" style="display:none">${f.a}</div>
+    </div>`).join('');
+}
+
+function toggleFaq(i){
+  const a=document.getElementById('faq-a-'+i);const t=document.getElementById('faq-t-'+i);
+  if(a.style.display==='none'){a.style.display='block';t.style.transform='rotate(45deg)';}
+  else{a.style.display='none';t.style.transform='none';}
+}
+
+/* ═══════════════════════════════════════════════════
+   CHECKOUT
+═══════════════════════════════════════════════════ */
+function openCheckout(chIdx,szIdx){
+  const ch=CHALLENGES[chIdx];const sel=ch.sizes[szIdx];
+  newChallengeData={ch,sel,chIdx,szIdx};
+  document.getElementById('checkout-modal-inner').innerHTML=`
+    <div class="modal-head"><h3>Purchase Challenge</h3><button class="modal-close" onclick="closeCheckout()">✕</button></div>
+    <div class="modal-body">
+      <div class="co-summary">
+        <div><div style="font-size:11px;color:var(--f);font-weight:600">${ch.name}</div><div style="font-size:18px;font-weight:800">${sel.s} Account</div></div>
+        <div class="co-price">$${sel.p}</div>
+      </div>
+      <div class="form-group"><label class="form-label">Full Name</label><input class="form-input" id="co-name" placeholder="John Doe" oninput="checkCOForm()"/></div>
+      <div class="form-group"><label class="form-label">Email</label><input class="form-input" id="co-email" type="email" placeholder="trader@email.com" oninput="checkCOForm()"/></div>
+      <div class="form-group"><label class="form-label">Card Number</label><input class="form-input" id="co-card" placeholder="4242 4242 4242 4242" oninput="checkCOForm()"/></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Expiry</label><input class="form-input" placeholder="MM/YY"/></div>
+        <div class="form-group"><label class="form-label">CVC</label><input class="form-input" placeholder="123"/></div>
+      </div>
+      <button class="pay-btn" id="co-btn" disabled onclick="processPayment()">Pay $${sel.p}</button>
+      <div style="text-align:center;font-size:11px;color:var(--f);margin-top:10px">🔒 Secure payment · SSL encrypted</div>
+    </div>`;
+  document.getElementById('checkout-modal').classList.add('open');
+}
+
+function checkCOForm(){
+  const n=document.getElementById('co-name')?.value;
+  const e=document.getElementById('co-email')?.value;
+  const c=document.getElementById('co-card')?.value;
+  const btn=document.getElementById('co-btn');
+  if(btn)btn.disabled=!(n&&e&&c);
+}
+
+function processPayment(){
+  const btn=document.getElementById('co-btn');
+  btn.textContent='Processing...';btn.disabled=true;
+  setTimeout(()=>{
+    showSuccess();
+    if(newChallengeData){
+      const {ch,sel}=newChallengeData;
+      const newId='CH-'+Math.random().toString(36).slice(2,10).toUpperCase();
+      const size=parseInt(sel.s.replace(/[$,]/g,''));
+      TRADER_ACCOUNTS.unshift({
+        id:newId,size:sel.s,type:ch.name,phase:"Phase 1",status:"Active",
+        equity:size,balance:size,pnl:0,dailyPnl:0,target:8,
+        dd:0,maxDD:ch.name.includes('1-Step')?4:10,days:0,minDays:3,
+        platform:"MT5",server:"ForexOpsPro-Live",
+        mt5:Math.floor(80000000+Math.random()*9999999).toString(),
+        pass:`Fx#${Math.floor(100+Math.random()*900)}`,_new:true,
+      });
+      ADMIN_ACCOUNTS.unshift({id:newId,trader:loginEmail.split('@')[0],size:sel.s,phase:"Phase 1",equity:size,pnl:0,dailyPnl:0,platform:"MT5",risk:"Low",status:"Active"});
+      RECENT_ACTIVITY.unshift({type:"account_provisioned",id:newId,ts:new Date().toLocaleString(),color:"g"});
+    }
+  },2000);
+}
+
+function showSuccess(){
+  const {ch,sel}=newChallengeData;
+  const email=document.getElementById('co-email')?.value||'trader@email.com';
+  const newAcc=TRADER_ACCOUNTS[0];
+  document.getElementById('checkout-modal-inner').innerHTML=`
+    <div class="success-state">
+      <div class="success-icon">✓</div>
+      <div style="font-size:22px;font-weight:800;margin-bottom:8px">Challenge Purchased!</div>
+      <div style="font-size:14px;color:#888;max-width:340px;margin:0 auto 20px;line-height:1.7">Your ${ch.name} ${sel.s} account has been provisioned. Trading credentials are ready.</div>
+      <div class="success-detail">
+        <div class="srow"><span style="color:var(--f)">Challenge</span><span class="fw6">${ch.name} · ${sel.s}</span></div>
+        <div class="srow"><span style="color:var(--f)">Amount Paid</span><span class="fw7">$${sel.p}</span></div>
+        <div class="srow"><span style="color:var(--f)">Account ID</span><span class="mono fw7">${newAcc?.id}</span></div>
+        <div class="srow"><span style="color:var(--f)">MT5 Login</span><span class="mono">${newAcc?.mt5}</span></div>
+        <div class="srow"><span style="color:var(--f)">Password</span><span class="mono">${newAcc?.pass}</span></div>
+        <div class="srow"><span style="color:var(--f)">Status</span><span style="color:var(--g);font-weight:700">● Active</span></div>
+      </div>
+      <button class="btn btn-y" style="width:100%;padding:13px;font-size:14px" onclick="goToDashboard()">View Your Dashboard →</button>
+    </div>`;
+}
+
+function goToDashboard(){
+  closeCheckout();
+  if(document.getElementById('page-website').classList.contains('active')){
+    switchToApp('trader');
+  } else {
+    setRoute('dashboard');
+    navTo('challenges','dashboard');
+  }
+}
+
+function closeCheckout(){document.getElementById('checkout-modal').classList.remove('open');}
+
+/* ═══════════════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════════════ */
+(function init(){
+  // Handle URL-based routing
+  const path=window.location.pathname;
+  if(path.includes('/admin')||path.includes('#admin')){
+    currentRole='admin';
+    setTimeout(()=>switchToApp('admin'),100);
+  } else if(path.includes('/ops')||path.includes('#ops')){
+    currentRole='ops';
+    setTimeout(()=>switchToApp('ops'),100);
+  } else if(path.includes('/dashboard')||path.includes('#dashboard')){
+    currentRole='trader';
+    setTimeout(()=>switchToApp('trader'),100);
+  } else {
+    // Show website by default
+    showWebsite();
+  }
+
+  // Hash-based routing
+  window.addEventListener('hashchange',()=>{
+    const h=window.location.hash;
+    if(h==='#admin')switchToApp('admin');
+    else if(h==='#ops')switchToApp('ops');
+    else if(h==='#dashboard')switchToApp('trader');
+  });
+})();
+</script>
+</body>
+</html>
